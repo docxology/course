@@ -40,5 +40,7 @@ nav:
     - References: manuscript/99_references.md
     - Reproduce: development/manuscript.md
 exclude_docs: |
+  /README.md
+  /AGENTS.md
   generated/
   archive/
