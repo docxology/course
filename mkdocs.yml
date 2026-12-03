@@ -27,7 +27,9 @@ nav:
     - Teacher workflows: reference/modules/teachers.md
     - Utilities: reference/modules/tools.md
     - Users: reference/modules/users.md
-  - Tests and docs: development/testing.md
+  - Development:
+    - Overview: development/README.md
+    - Tests and docs: development/testing.md
   - Manuscript:
     - Source index: manuscript/README.md
     - Abstract: manuscript/00_abstract.md
@@ -42,6 +44,7 @@ nav:
 exclude_docs: |
   /README.md
   /AGENTS.md
+  /development/AGENTS.md
   /manuscript/AGENTS.md
   generated/
   archive/

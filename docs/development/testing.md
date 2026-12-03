@@ -1,5 +1,7 @@
 # Tests and documentation builds
 
+## Repository checks
+
 Install the locked development and documentation dependencies as described
 in the [quickstart](../quickstart.md). From the repository root, run:
 
@@ -12,6 +14,8 @@ The static site is written to the ignored `site/` directory. The
 [development test guide](https://github.com/docxology/course/blob/main/tests/README.md)
 maps integration, database and performance coverage. Read the fixtures
 before enabling tests that use additional services.
+
+## Temporary documentation inventory
 
 The documentation workflow also exercises the native AST extractor with
 the model provider disabled. To repeat that check in a temporary
@@ -30,7 +34,7 @@ with TemporaryDirectory() as directory:
     print(generator.get_documentation_stats())
 ```
 
-The command inventories the checked-out package. The committed
-`docs/generated/` snapshot is excluded from the maintained MkDocs
-navigation. Application package behavior is verified separately from the
-[Template manuscript render](manuscript.md).
+The command inventories the checked-out package. The maintained site uses the
+authored [module reference](../reference/modules/index.md). The committed
+`docs/generated/` snapshot records a prior inventory. See the
+[manuscript guide](manuscript.md) for the Template render checks.

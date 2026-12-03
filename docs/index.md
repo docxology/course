@@ -11,5 +11,5 @@ local FastAPI application and an AST-based documentation generator.
 | [Architecture](architecture.md) | Package boundaries, data flow, and persistence. |
 | [API reference](reference/api.md) | Inspect the running application's OpenAPI schema. |
 | [Module reference](reference/modules/index.md) | Find the service or model that owns a task. |
-| [Development](development/testing.md) | Run tests and build the documentation site. |
+| [Development](development/README.md) | Choose the test, site build, or manuscript check for a change. |
 | [Software manuscript](manuscript/README.md) | Design, reproducible fixture evidence, and limitations. |
