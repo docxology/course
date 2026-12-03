@@ -4,7 +4,8 @@ Use the [documentation index](index.md) to browse the full guide.
 
 - **Build a course with the Python library.** The [library walkthrough](library.md)
   follows a lesson from creation through assessment. The
-  [module reference](reference/modules/index.md) maps those tasks to packages.
+  [reference overview](reference/README.md) maps those tasks to packages and
+  HTTP contracts.
 - **Try the HTTP application.** Follow the [quickstart](quickstart.md), then
   find the OpenAPI schema in the [API reference](reference/api.md).
 - **Review or contribute changes.** Read the [architecture guide](architecture.md)

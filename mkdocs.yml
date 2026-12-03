@@ -8,6 +8,7 @@ nav:
   - Quickstart: quickstart.md
   - Library walkthrough: library.md
   - Architecture: architecture.md
+  - Reference overview: reference/README.md
   - API reference: reference/api.md
   - Module reference:
     - Overview: reference/modules/index.md
@@ -45,6 +46,9 @@ exclude_docs: |
   /README.md
   /AGENTS.md
   /development/AGENTS.md
+  /reference/AGENTS.md
+  /reference/modules/AGENTS.md
+  /reference/modules/README.md
   /manuscript/AGENTS.md
   generated/
   archive/
