@@ -10,10 +10,10 @@
   navigation.
 - Use [`manuscript/`](manuscript/README.md) for authored paper sources and the
   [reproduction guide](development/manuscript.md) for build instructions.
-- Treat `generated/` as the recorded AST snapshot. Use the [temporary inventory
-  procedure](development/testing.md) to check current source and the [module index](reference/modules/index.md)
-  for maintained documentation. Preserve the snapshot and the
-  [review archive](archive/reviews/README.md) outside the maintained site.
+- Preserve the historical AST and model-analysis outputs and the review
+  records outside the maintained site. Follow the local guides when editing
+  their navigation. [Generated documentation](generated/AGENTS.md) ·
+  [Review archive](archive/reviews/AGENTS.md)
 - Run `uv run --no-sync mkdocs build --clean --strict` from the repository root
   after changing site pages or navigation. Check relative links in GitHub-only
   files against the tracked tree.
