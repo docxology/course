@@ -13,5 +13,7 @@ Use the [documentation index](index.md) to browse the full guide.
 - **Read or reproduce the software paper.** Start with the
   [manuscript source index](manuscript/README.md) or follow the
   [reproduction guide](development/manuscript.md).
+- **Inspect the generated documentation archive.** Browse the October 2025
+  [AST inventory](generated/index.json) and [model analysis](generated/llm_analysis_md/README.md).
 - **Trace a past review.** Find the repository review and its recorded fixes
   in the [review archive](archive/reviews/README.md).
