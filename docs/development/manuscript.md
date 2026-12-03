@@ -8,8 +8,8 @@ file, module, method and model-summary counts with the committed
 
 To build PDF and HTML, use a dedicated
 [Docxology Template checkout](https://github.com/docxology/template).
-Install Pandoc, pandoc-crossref and XeLaTeX using Template's setup
-instructions. The render was checked with Template revision
+Install Pandoc, its matching pandoc-crossref, XeLaTeX, and BibTeX using
+Template's setup instructions. The render was checked with Template revision
 `87704feae0a4490ef7dad9c931d268e8c30273c2`.
 
 From the Course checkout, register a clean worktree with that renderer:
