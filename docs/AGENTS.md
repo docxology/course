@@ -13,7 +13,7 @@
 - Preserve the historical AST and model-analysis outputs and the review
   records outside the maintained site. Follow the local guides when editing
   their navigation. [Generated documentation](generated/AGENTS.md) ·
-  [Review archive](archive/reviews/AGENTS.md)
+  [Review archive](archive/AGENTS.md)
 - Run `uv run --no-sync mkdocs build --clean --strict` from the repository root
   after changing site pages or navigation. Check relative links in GitHub-only
   files against the tracked tree.
