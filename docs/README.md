@@ -16,4 +16,4 @@ Use the [documentation index](index.md) to browse the full guide.
 - **Inspect the generated documentation archive.** Browse the October 2025
   [AST inventory](generated/index.json) and [model analysis](generated/llm_analysis_md/README.md).
 - **Trace a past review.** Find the repository review and its recorded fixes
-  in the [review archive](archive/reviews/README.md).
+  in the [review archive](archive/README.md).
