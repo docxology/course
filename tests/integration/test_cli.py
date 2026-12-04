@@ -68,9 +68,25 @@ class TestCLI:
     def test_cli_format_command(self, run):
         from curriculum.cli import main
 
+        run.return_value.returncode = 0
         result = CliRunner().invoke(main, ["format"])
         assert result.exit_code == 0, result.output
         assert [call.args[0][0] for call in run.call_args_list] == ["black", "isort"]
+
+    @pytest.mark.parametrize("tool", ["black", "isort"])
+    def test_cli_format_failure(self, tool):
+        from subprocess import CompletedProcess
+
+        from curriculum.cli import main
+
+        def format_result(args):
+            return CompletedProcess(args, int(args[0] == tool))
+
+        with patch("subprocess.run", side_effect=format_result):
+            result = CliRunner().invoke(main, ["format"])
+        assert result.exit_code != 0
+        assert f"{tool} failed" in result.output.lower()
+        assert "Code formatting complete" not in result.output
 
     def test_cli_create_service_command(self):
         from pathlib import Path
@@ -82,7 +98,13 @@ class TestCLI:
             Path("src/curriculum").mkdir(parents=True)
             result = runner.invoke(main, ["create-service", "example"])
             assert result.exit_code == 0, result.output
-            assert "class ExampleService" in Path("src/curriculum/example.py").read_text()
+            path = Path("src/curriculum/example.py")
+            assert "class ExampleService" in path.read_text()
+            path.write_text("# edited service")
+            again = runner.invoke(main, ["create-service", "example"])
+            assert again.exit_code != 0
+            assert str(path) in again.output
+            assert path.read_text() == "# edited service"
 
     def test_cli_version_option(self):
         from curriculum import __version__
