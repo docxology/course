@@ -119,10 +119,12 @@ def format() -> None:
     import subprocess
 
     click.echo("Formatting code with Black...")
-    subprocess.run(["black", "src/", "tests/"])
+    if subprocess.run(["black", "src/", "tests/"]).returncode:
+        raise click.ClickException("Black failed")
 
     click.echo("Sorting imports with isort...")
-    subprocess.run(["isort", "src/", "tests/"])
+    if subprocess.run(["isort", "src/", "tests/"]).returncode:
+        raise click.ClickException("isort failed")
 
     click.echo("✓ Code formatting complete")
 
@@ -159,7 +161,11 @@ class {class_name}Service:
     if not module_dir.exists():
         module_dir = Path("src/curriculum")  # Fallback to root if module doesn't exist
     service_path = module_dir / f"{service_name}.py"
-    service_path.write_text(service_content)
+    try:
+        with service_path.open("x", encoding="utf-8") as output:
+            output.write(service_content)
+    except FileExistsError as error:
+        raise click.ClickException(f"Service file already exists: {service_path}") from error
 
     click.echo(f"✓ Created service: {service_path}")
     click.echo("  Don't forget to:")
