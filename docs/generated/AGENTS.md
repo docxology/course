@@ -7,7 +7,10 @@ The module pages, per-file JSON and method index contain the extracted records.
 
 The archive also contains October 1, 2025 exports and model analyses. Keep their
 dates and contents intact, including the generated README and indexes. Maintain
-reader navigation in the documentation index and the analysis guide.
+reader navigation in the documentation index and the analysis guide. This
+guide covers the AST module, file and method folders and the historical
+model-analysis exports, including the domain folders and cross-references.
+The existing generated indexes provide the file lists within those folders.
 [Documentation index](../README.md) · [Model analysis guide](llm_analysis_md/README.md)
 
 `DocumentationGeneratorService` defaults to this directory and writes its own

@@ -14,5 +14,8 @@ has a Markdown view and a separate JSON record. [AST index](../index.json) ·
 [Core content Markdown](by_domain/core/file_content.md) ·
 [Core content JSON](../llm_analysis/file_src_curriculum_core_content_py.json)
 
+The domain folders contain the archived Markdown exports. The parent
+[generated documentation guide](../AGENTS.md) covers maintenance of this archive.
+
 Check current behavior in the maintained module reference and the package source.
 [Module reference](../../reference/modules/index.md) · [Source package](../../../src/curriculum/)
