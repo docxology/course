@@ -3,11 +3,12 @@
 Follow the [quickstart](../quickstart.md) to run the local FastAPI
 application. Its `/docs` and `/redoc` pages derive from the same
 `/openapi.json` document as client generators. Use that schema for
-operation parameters, bodies and response types.
+operation methods, path and query parameters, request bodies, and response
+schemas. The schema describes the routes registered by this application.
 
 | Route group | Responsibility |
 | --- | --- |
-| `/health` | Application process status and version. |
+| `GET /health` | Returns `status`, `service`, `version`, `environment`, and the server timestamp. |
 | `/api/v1/content` | Content records, listing, status, hierarchy and rendering. |
 | `/api/v1/users` | User records, roles, login and token refresh. |
 | `/api/v1/assessments` | Assessment definitions, questions, attempts and results. |
