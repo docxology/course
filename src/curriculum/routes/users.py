@@ -10,7 +10,7 @@ from pydantic import BaseModel
 from curriculum.config import settings
 from curriculum.core.user import User, UserPermission, UserRole
 from curriculum.routes.dependencies import get_current_user as get_user_dependency
-from curriculum.routes.dependencies import user_service
+from curriculum.routes.dependencies import get_optional_current_user, user_service
 from curriculum.users.user import AuthenticationService
 
 router = APIRouter()
@@ -46,6 +46,19 @@ class LoginRequest(BaseModel):
 
     username_or_email: str
     password: str
+
+
+class RefreshTokenRequest(BaseModel):
+    """Request model for refreshing an access token."""
+
+    refresh_token: str
+
+
+class ChangePasswordRequest(BaseModel):
+    """Request model for changing a password."""
+
+    current_password: str
+    new_password: str
 
 
 class TokenResponse(BaseModel):
@@ -103,9 +116,9 @@ async def login(request: LoginRequest) -> TokenResponse:
 
 
 @router.post("/refresh", response_model=TokenResponse)
-async def refresh_token(refresh_token: str) -> TokenResponse:
+async def refresh_token(request: RefreshTokenRequest) -> TokenResponse:
     """Refresh access token using refresh token."""
-    user_id = auth_service.verify_refresh_token(refresh_token)
+    user_id = auth_service.verify_refresh_token(request.refresh_token)
     user = user_service.get_user(user_id) if user_id else None
     if user is None or not user.is_active:
         raise HTTPException(
@@ -126,8 +139,28 @@ async def refresh_token(refresh_token: str) -> TokenResponse:
 
 # User management routes
 @router.post("/", response_model=UserResponse)
-async def create_user(request: CreateUserRequest) -> UserResponse:
+async def create_user(
+    request: CreateUserRequest,
+    current_user: Optional[User] = Depends(get_optional_current_user),
+) -> UserResponse:
     """Create a new user."""
+    requested_roles = request.roles or [UserRole.STUDENT]
+
+    # Public self-registration may only create student accounts. Assigning any
+    # other role requires an authenticated caller with user-management rights.
+    if any(role != UserRole.STUDENT for role in requested_roles):
+        if current_user is None:
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="Authentication required to assign non-student roles",
+                headers={"WWW-Authenticate": "Bearer"},
+            )
+        if not current_user.has_permission(UserPermission.USER_CREATE):
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="Not enough permissions to assign roles",
+            )
+
     # Check if user already exists
     existing_user = user_service.get_user_by_email(request.email)
     if existing_user:
@@ -149,7 +182,7 @@ async def create_user(request: CreateUserRequest) -> UserResponse:
         username=request.username,
         full_name=request.full_name,
         password=request.password,
-        roles=request.roles,
+        roles=requested_roles,
     )
 
     if not user:
@@ -211,8 +244,7 @@ async def update_user(
 @router.post("/{user_id}/change-password")
 async def change_password(
     user_id: UUID,
-    current_password: str,
-    new_password: str,
+    request: ChangePasswordRequest,
     current_user: User = Depends(get_user_dependency),
 ) -> Dict[str, str]:
     """Change user password."""
@@ -228,14 +260,26 @@ async def change_password(
         raise HTTPException(status_code=404, detail="User not found")
 
     # Verify current password
-    if not user_service.verify_password(user_id, current_password):
+    if not user_service.verify_password(user_id, request.current_password):
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Current password is incorrect",
         )
 
+    # Validate the new password before mutating stored credentials
+    valid, error_message = user_service.validate_password_strength(request.new_password)
+    if not valid:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=error_message or "New password does not meet requirements",
+        )
+
     # Change password
-    success = user_service.change_password(user_id, current_password, new_password)
+    success = user_service.change_password(
+        user_id,
+        request.current_password,
+        request.new_password,
+    )
     if not success:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,

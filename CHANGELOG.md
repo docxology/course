@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security hardening (#34–#39)
+
+- Restrict public registration to student accounts and require `USER_CREATE`
+  for privileged role assignment.
+- Require authentication and content permissions on content mutations.
+- Reject default or short JWT signing keys in production and require
+  `SECRET_KEY` in the bundled Compose stack.
+- Accept passwords and refresh tokens only in JSON request bodies.
+- Remove the unreachable `content_id_path` parameter from content update and
+  status routes.
+- Require authentication for assessment reads and hide answer explanations
+  from users without `ASSESSMENT_GRADE`.
+
 ### CI and service contract repairs (#12)
 
 - Align Flake8 with Black, replace wildcard exports, and repair strict source typing.

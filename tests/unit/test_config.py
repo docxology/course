@@ -223,3 +223,28 @@ class TestConfig:
         assert settings.algorithm == "HS256"
         assert settings.access_token_expire_minutes == 30
         assert settings.refresh_token_expire_days == 7
+
+    @pytest.mark.parametrize(
+        "secret_key",
+        [
+            "change-this-secret-key",
+            "your-secret-key-here-change-in-production",
+            "",
+            "too-short",
+        ],
+    )
+    def test_production_rejects_weak_secret_key(self, secret_key):
+        """Test that production refuses default, empty or short signing keys."""
+        from curriculum.config import Settings
+
+        with pytest.raises(ValueError):
+            Settings(ENVIRONMENT="production", SECRET_KEY=secret_key)
+
+    def test_production_accepts_strong_secret_key(self):
+        """Test that production accepts a sufficiently long random signing key."""
+        from curriculum.config import Settings
+
+        configuration = Settings(ENVIRONMENT="production", SECRET_KEY="a" * 32)
+
+        assert configuration.is_production
+        assert configuration.secret_key == "a" * 32
