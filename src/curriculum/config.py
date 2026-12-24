@@ -3,8 +3,14 @@
 from functools import lru_cache
 from typing import List, Optional
 
-from pydantic import Field
+from pydantic import Field, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+INSECURE_DEFAULT_SECRET_KEYS = {
+    "change-this-secret-key",
+    "your-secret-key-here-change-in-production",
+}
+MIN_SECRET_KEY_LENGTH = 32
 
 
 class Settings(BaseSettings):
@@ -95,6 +101,22 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(
         env_file=".env", env_file_encoding="utf-8", case_sensitive=False, extra="ignore"
     )
+
+    @model_validator(mode="after")
+    def validate_secret_key(self) -> "Settings":
+        """Reject weak or default JWT signing keys in production."""
+        if self.is_production:
+            secret_key = self.secret_key.strip()
+            if (
+                not secret_key
+                or secret_key in INSECURE_DEFAULT_SECRET_KEYS
+                or len(secret_key) < MIN_SECRET_KEY_LENGTH
+            ):
+                raise ValueError(
+                    "SECRET_KEY must be set to a secure value of at least "
+                    f"{MIN_SECRET_KEY_LENGTH} characters in production"
+                )
+        return self
 
     @property
     def allowed_extensions_list(self) -> List[str]:

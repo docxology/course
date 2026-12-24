@@ -127,7 +127,10 @@ async def create_assessment(
 
 
 @router.get("/{assessment_id}", response_model=AssessmentResponse)
-async def get_assessment(assessment_id: UUID) -> AssessmentResponse:
+async def get_assessment(
+    assessment_id: UUID,
+    current_user: User = Depends(get_current_user),
+) -> AssessmentResponse:
     """Get assessment by ID."""
     assessment = assessment_service.get_assessment(assessment_id)
     if not assessment:
@@ -177,17 +180,21 @@ async def create_question(
 
 
 @router.get("/{assessment_id}/questions", response_model=List[QuestionResponse])
-async def get_assessment_questions(assessment_id: UUID) -> List[QuestionResponse]:
+async def get_assessment_questions(
+    assessment_id: UUID,
+    current_user: User = Depends(get_current_user),
+) -> List[QuestionResponse]:
     """Get questions for assessment."""
     assessment = assessment_service.get_assessment(assessment_id)
     if not assessment:
         raise HTTPException(status_code=404, detail="Assessment not found")
 
+    include_explanation = current_user.has_permission(UserPermission.ASSESSMENT_GRADE)
     questions = []
     for question_id in assessment.question_ids:
         question = assessment_service.get_question(question_id)
         if question:
-            questions.append(_question_to_response(question))
+            questions.append(_question_to_response(question, include_explanation))
 
     return questions
 
@@ -318,8 +325,17 @@ async def get_user_submissions(
 
 
 @router.get("/{assessment_id}/statistics", response_model=Dict[str, Any])
-async def get_assessment_statistics(assessment_id: UUID) -> Dict[str, Any]:
+async def get_assessment_statistics(
+    assessment_id: UUID,
+    current_user: User = Depends(get_current_user),
+) -> Dict[str, Any]:
     """Get assessment statistics."""
+    if not current_user.has_permission(UserPermission.ASSESSMENT_GRADE):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Not enough permissions",
+        )
+
     stats = assessment_service.get_assessment_statistics(assessment_id)
 
     return stats
@@ -343,7 +359,7 @@ def _assessment_to_response(assessment: Assessment) -> AssessmentResponse:
     )
 
 
-def _question_to_response(question: Question) -> QuestionResponse:
+def _question_to_response(question: Question, include_explanation: bool = True) -> QuestionResponse:
     """Convert Question model to response model."""
     return QuestionResponse(
         id=str(question.id),
@@ -353,7 +369,7 @@ def _question_to_response(question: Question) -> QuestionResponse:
         points=question.points,
         difficulty=question.difficulty.value,
         options=question.options,
-        explanation=question.answer_explanation,
+        explanation=question.answer_explanation if include_explanation else None,
     )
 
 

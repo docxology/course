@@ -100,6 +100,10 @@ class UserService:
 
         return True, ""
 
+    def validate_password_strength(self, password: str) -> tuple[bool, str]:
+        """Validate password strength requirements publicly."""
+        return self._validate_password_strength(password)
+
     def _hash_password(self, password: str) -> str:
         """Hash password using secure method."""
         salt = secrets.token_hex(16)

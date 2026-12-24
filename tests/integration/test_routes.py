@@ -131,7 +131,15 @@ class TestAssessmentRoutes:
 
         assert response.status_code == 401
 
-    def test_get_assessment_not_found(self):
+    def test_get_assessment_unauthorized(self):
+        """Test getting an assessment without authentication."""
+        client = TestClient(app)
+
+        response = client.get(f"/api/v1/assessments/{uuid4()}")
+
+        assert response.status_code == 401
+
+    def test_get_assessment_not_found(self, authenticated_user):
         """Test getting non-existent assessment."""
         client = TestClient(app)
 

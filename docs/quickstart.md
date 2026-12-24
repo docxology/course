@@ -26,6 +26,20 @@ The response includes a healthy status, the application version and a
 timestamp. Open `http://127.0.0.1:8000/docs` to inspect the routes. Stop
 the process with Ctrl+C.
 
+## Production configuration
+
+Set `SECRET_KEY` before starting the service with `ENVIRONMENT=production`.
+The value must be at least 32 characters and must not be one of the shipped
+development placeholders. Generate one with:
+
+```bash
+python -c "import secrets; print(secrets.token_hex(32))"
+```
+
+The application refuses to start in production when `SECRET_KEY` is unset or
+weak. The bundled `docker-compose.yml` requires the same variable to be
+exported (or placed in a local `.env` file) before starting the stack.
+
 The [library walkthrough](library.md) needs no running server, database
 or model service. See [architecture](architecture.md) for the distinction
 between the default local stores and separately configured integrations.

@@ -10,7 +10,7 @@ from curriculum.content.content import ContentService
 from curriculum.content.rendering import RenderingService
 from curriculum.content.version_control import VersionControlService
 from curriculum.core.content import Content, ContentFormat, ContentStatus, ContentType
-from curriculum.core.user import User
+from curriculum.core.user import User, UserPermission
 from curriculum.routes.dependencies import get_current_user
 
 router = APIRouter()
@@ -66,6 +66,12 @@ async def create_content(
     request: CreateContentRequest, current_user: User = Depends(get_current_user)
 ) -> ContentResponse:
     """Create new content."""
+    if not current_user.has_permission(UserPermission.CONTENT_CREATE):
+        raise HTTPException(
+            status_code=403,
+            detail="Not enough permissions",
+        )
+
     content = content_service.create_content(
         title=request.title,
         content_type=request.content_type,
@@ -102,11 +108,17 @@ async def get_content(content_id: UUID = Path(..., description="Content ID")) ->
 async def update_content(
     content_id: UUID,
     request: UpdateContentRequest,
-    content_id_path: UUID = Path(..., description="Content ID"),
+    current_user: User = Depends(get_current_user),
 ) -> ContentResponse:
     """Update content."""
-    if content_id != content_id_path:
-        raise HTTPException(status_code=400, detail="Content ID mismatch")
+    existing = content_service.get_content(content_id)
+    if not existing:
+        raise HTTPException(status_code=404, detail="Content not found")
+
+    if current_user.id != existing.author_id and not current_user.has_permission(
+        UserPermission.CONTENT_UPDATE
+    ):
+        raise HTTPException(status_code=403, detail="Not enough permissions")
 
     content = content_service.update_content(
         content_id,
@@ -130,8 +142,13 @@ async def update_content(
 
 
 @router.delete("/{content_id}")
-async def delete_content(content_id: UUID) -> Dict[str, Any]:
+async def delete_content(
+    content_id: UUID, current_user: User = Depends(get_current_user)
+) -> Dict[str, Any]:
     """Soft delete content."""
+    if not current_user.has_permission(UserPermission.CONTENT_DELETE):
+        raise HTTPException(status_code=403, detail="Not enough permissions")
+
     success = content_service.delete_content(content_id)
     if not success:
         raise HTTPException(status_code=404, detail="Content not found")
@@ -140,8 +157,13 @@ async def delete_content(content_id: UUID) -> Dict[str, Any]:
 
 
 @router.post("/{content_id}/publish")
-async def publish_content(content_id: UUID) -> Dict[str, Any]:
+async def publish_content(
+    content_id: UUID, current_user: User = Depends(get_current_user)
+) -> Dict[str, Any]:
     """Publish content."""
+    if not current_user.has_permission(UserPermission.CONTENT_PUBLISH):
+        raise HTTPException(status_code=403, detail="Not enough permissions")
+
     content = content_service.publish_content(content_id)
     if not content:
         raise HTTPException(
@@ -155,11 +177,16 @@ async def publish_content(content_id: UUID) -> Dict[str, Any]:
 async def change_content_status(
     content_id: UUID,
     new_status: ContentStatus,
-    content_id_path: UUID = Path(..., description="Content ID"),
+    current_user: User = Depends(get_current_user),
 ) -> Dict[str, Any]:
     """Change content status."""
-    if content_id != content_id_path:
-        raise HTTPException(status_code=400, detail="Content ID mismatch")
+    required_permission = (
+        UserPermission.CONTENT_PUBLISH
+        if new_status == ContentStatus.PUBLISHED
+        else UserPermission.CONTENT_UPDATE
+    )
+    if not current_user.has_permission(required_permission):
+        raise HTTPException(status_code=403, detail="Not enough permissions")
 
     content = content_service.transition_status(content_id, new_status)
     if not content:

@@ -103,9 +103,19 @@ def test_refresh_endpoint_enforces_token_purpose_and_expiry(registered_user, kin
         if kind == "expired":
             claims["exp"] = (datetime.now(timezone.utc) - timedelta(minutes=1)).timestamp()
         token = jwt.encode(claims, settings.secret_key, algorithm=settings.algorithm)
-    refreshed = client.post("/api/v1/users/refresh", params={"refresh_token": token})
+    refreshed = client.post("/api/v1/users/refresh", json={"refresh_token": token})
     assert refreshed.status_code == expected
     if expected == 200:
         auth = AuthenticationService(user_service)
         assert auth.verify_token(refreshed.json()["access_token"]) == registered_user.id
         assert auth.verify_refresh_token(refreshed.json()["refresh_token"]) == registered_user.id
+
+
+def test_refresh_endpoint_rejects_query_string_token(registered_user):
+    auth = AuthenticationService(user_service)
+    token = auth.create_refresh_token(registered_user.id)
+    client = TestClient(app)
+
+    response = client.post("/api/v1/users/refresh", params={"refresh_token": token})
+
+    assert response.status_code == 422

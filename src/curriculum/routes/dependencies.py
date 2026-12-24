@@ -1,5 +1,6 @@
 """Shared dependencies for API routes."""
 
+from typing import Optional
 from uuid import UUID
 
 import jwt
@@ -12,6 +13,10 @@ from curriculum.users.user import UserService
 
 # OAuth2 scheme
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="api/v1/users/login")
+optional_oauth2_scheme = OAuth2PasswordBearer(
+    tokenUrl="api/v1/users/login",
+    auto_error=False,
+)
 
 # Service instance
 user_service = UserService()
@@ -50,3 +55,16 @@ async def get_current_user(token: str = Depends(oauth2_scheme)) -> User:
         )
 
     return user
+
+
+async def get_optional_current_user(
+    token: Optional[str] = Depends(optional_oauth2_scheme),
+) -> Optional[User]:
+    """Return the authenticated user when a valid bearer token is supplied."""
+    if not token:
+        return None
+
+    try:
+        return await get_current_user(token)
+    except HTTPException:
+        return None
