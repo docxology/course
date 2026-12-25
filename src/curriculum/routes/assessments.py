@@ -118,6 +118,8 @@ async def create_assessment(
         description=request.description,
         content_id=request.content_id,
         time_limit=request.time_limit,
+        created_by=current_user.id,
+        instructions=request.instructions,
     )
 
     if request.attempts_allowed != 1:
@@ -171,6 +173,8 @@ async def create_question(
         points=request.points,
         correct_answer=request.correct_answer,
         options=request.options,
+        answer_explanation=request.explanation,
+        difficulty=request.difficulty,
     )
 
     # Add to assessment
@@ -203,17 +207,27 @@ async def get_assessment_questions(
 @router.post("/{assessment_id}/submissions", response_model=SubmissionResponse)
 async def start_submission(
     assessment_id: UUID,
-    attempt_number: int = 1,
     current_user: User = Depends(get_current_user),
 ) -> SubmissionResponse:
     """Start a new submission."""
-    if assessment_service.get_assessment(assessment_id) is None:
+    assessment = assessment_service.get_assessment(assessment_id)
+    if assessment is None:
         raise HTTPException(status_code=404, detail="Assessment not found")
-    submission = assessment_service.start_submission(
-        assessment_id,
-        current_user.id,
-        attempt_number,
-    )
+
+    if not assessment.is_available_now():
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Assessment is not available",
+        )
+
+    existing_submissions = assessment_service.get_user_submissions(current_user.id, assessment_id)
+    if len(existing_submissions) >= assessment.attempts_allowed:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="Maximum number of attempts reached",
+        )
+
+    submission = assessment_service.start_submission(assessment_id, current_user.id)
 
     if not submission:
         raise HTTPException(

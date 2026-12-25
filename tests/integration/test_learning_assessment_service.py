@@ -86,7 +86,6 @@ class TestAssessmentService:
         submission = assessment_service.start_submission(
             sample_assessment.id,
             sample_user.id,
-            attempt_number=1,
         )
 
         assert submission is not None
@@ -159,11 +158,11 @@ class TestAssessmentService:
     def test_get_user_submissions(self, assessment_service, sample_assessment, sample_user):
         """Test getting user submissions."""
         # Create multiple submissions
-        for i in range(3):
+        sample_assessment.attempts_allowed = 3
+        for _ in range(3):
             assessment_service.start_submission(
                 sample_assessment.id,
                 sample_user.id,
-                attempt_number=i + 1,
             )
 
         submissions = assessment_service.get_user_submissions(sample_user.id)

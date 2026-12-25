@@ -4,7 +4,14 @@ from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional, Union
 from uuid import UUID
 
-from curriculum.core.assessment import Assessment, GradingStatus, Question, QuestionType, Submission
+from curriculum.core.assessment import (
+    Assessment,
+    DifficultyLevel,
+    GradingStatus,
+    Question,
+    QuestionType,
+    Submission,
+)
 
 
 class AssessmentService:
@@ -23,6 +30,7 @@ class AssessmentService:
         content_id: Optional[UUID] = None,
         time_limit: Optional[int] = None,
         created_by: Optional[UUID] = None,
+        instructions: Optional[str] = None,
     ) -> Assessment:
         """Create a new assessment."""
         assessment = Assessment(
@@ -31,6 +39,7 @@ class AssessmentService:
             content_id=content_id,
             time_limit=time_limit,
             created_by=created_by,
+            instructions=instructions,
         )
         self._assessments[assessment.id] = assessment
         return assessment
@@ -47,6 +56,8 @@ class AssessmentService:
         points: float,
         correct_answer: Optional[Any] = None,
         options: Optional[List[Dict[str, Any]]] = None,
+        answer_explanation: Optional[str] = None,
+        difficulty: DifficultyLevel = DifficultyLevel.MEDIUM,
     ) -> Question:
         """Create a new question."""
         question = Question(
@@ -56,6 +67,8 @@ class AssessmentService:
             points=points,
             correct_answer=correct_answer,
             options=options or [],
+            answer_explanation=answer_explanation,
+            difficulty=difficulty,
         )
         self._questions[question.id] = question
         return question
@@ -112,10 +125,12 @@ class AssessmentService:
 
         return assessment
 
-    def start_submission(
-        self, assessment_id: UUID, user_id: UUID, attempt_number: int = 1
-    ) -> Optional[Submission]:
-        """Start a new submission for an assessment."""
+    def start_submission(self, assessment_id: UUID, user_id: UUID) -> Optional[Submission]:
+        """Start a new submission for an assessment.
+
+        The attempt number is assigned by the service. Returns ``None`` when the
+        assessment is missing, unavailable, or the learner has used all attempts.
+        """
         assessment = self.get_assessment(assessment_id)
         if not assessment:
             return None
@@ -123,10 +138,14 @@ class AssessmentService:
         if not assessment.is_available_now():
             return None
 
+        existing_submissions = self.get_user_submissions(user_id, assessment_id)
+        if len(existing_submissions) >= assessment.attempts_allowed:
+            return None
+
         submission = Submission(
             assessment_id=assessment_id,
             user_id=user_id,
-            attempt_number=attempt_number,
+            attempt_number=len(existing_submissions) + 1,
             max_score=assessment.total_points,
         )
         self._submissions[submission.id] = submission

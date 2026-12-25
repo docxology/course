@@ -5,6 +5,7 @@ from uuid import uuid4
 import pytest
 from fastapi.testclient import TestClient
 
+from curriculum.core.user import User, UserRole
 from curriculum.routes.dependencies import get_current_user
 from curriculum.routes.main import app
 
@@ -113,8 +114,20 @@ class TestUserRoutes:
     def test_get_user_not_found(self):
         """Test getting non-existent user."""
         client = TestClient(app)
-
-        response = client.get(f"/api/v1/users/{uuid4()}")
+        previous = dict(app.dependency_overrides)
+        reader = User(
+            email="reader@example.com",
+            username="reader",
+            full_name="Reader",
+            hashed_password="hashed_password",
+            roles=[UserRole.ADMIN],
+        )
+        app.dependency_overrides[get_current_user] = lambda: reader
+        try:
+            response = client.get(f"/api/v1/users/{uuid4()}")
+        finally:
+            app.dependency_overrides.clear()
+            app.dependency_overrides.update(previous)
 
         assert response.status_code == 404
 
@@ -178,16 +191,21 @@ class TestAnalyticsRoutes:
 
         assert response.status_code == 403
 
-    def test_get_content_report(self):
+    def test_get_content_report_unauthorized(self):
+        """Test getting content report without authentication."""
+        client = TestClient(app)
+
+        response = client.get(f"/api/v1/analytics/content/{uuid4()}/report")
+
+        assert response.status_code == 401
+
+    def test_get_content_report(self, authenticated_user):
         """Test getting content report."""
         client = TestClient(app)
 
         response = client.get(f"/api/v1/analytics/content/{uuid4()}/report")
 
-        assert response.status_code == 200
-        data = response.json()
-        assert "content_id" in data
-        assert "total_views" in data
+        assert response.status_code == 403
 
     def test_get_user_events(self, authenticated_user):
         """Test getting user events."""
@@ -199,15 +217,21 @@ class TestAnalyticsRoutes:
         data = response.json()
         assert isinstance(data, list)
 
-    def test_get_content_events(self):
-        """Test getting content events."""
+    def test_get_content_events_unauthorized(self):
+        """Test getting content events without authentication."""
         client = TestClient(app)
 
         response = client.get(f"/api/v1/analytics/content/{uuid4()}/events")
 
-        assert response.status_code == 200
-        data = response.json()
-        assert isinstance(data, list)
+        assert response.status_code == 401
+
+    def test_get_content_events(self, authenticated_user):
+        """Test getting content events without analytics permission."""
+        client = TestClient(app)
+
+        response = client.get(f"/api/v1/analytics/content/{uuid4()}/events")
+
+        assert response.status_code == 403
 
     def test_dashboard_overview_unauthorized(self, authenticated_user):
         """Test dashboard overview without permissions."""

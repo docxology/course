@@ -40,6 +40,16 @@ The application refuses to start in production when `SECRET_KEY` is unset or
 weak. The bundled `docker-compose.yml` requires the same variable to be
 exported (or placed in a local `.env` file) before starting the stack.
 
+The Compose stack also requires service credentials. Generate each one with
+`python -c "import secrets; print(secrets.token_urlsafe(32))"` and export
+`POSTGRES_PASSWORD`, `ELASTIC_PASSWORD`, and `GF_SECURITY_ADMIN_PASSWORD`
+before running `docker compose up`. `docker compose config` fails with a
+clear message when any of these are missing. Database, search, cache, and
+monitoring ports are published on `127.0.0.1` only; use an SSH tunnel or a
+local reverse proxy to reach them. Elasticsearch security stays enabled, and
+the API authenticates with `ELASTIC_PASSWORD`. Public traffic enters through
+the `nginx` service on ports 80 and 443.
+
 The [library walkthrough](library.md) needs no running server, database
 or model service. See [architecture](architecture.md) for the distinction
 between the default local stores and separately configured integrations.
