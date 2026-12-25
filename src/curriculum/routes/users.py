@@ -201,8 +201,17 @@ async def get_current_user(current_user: User = Depends(get_user_dependency)) ->
 
 
 @router.get("/{user_id}", response_model=UserResponse)
-async def get_user(user_id: UUID = Path(..., description="User ID")) -> UserResponse:
+async def get_user(
+    user_id: UUID = Path(..., description="User ID"),
+    current_user: User = Depends(get_user_dependency),
+) -> UserResponse:
     """Get user by ID."""
+    if current_user.id != user_id and not current_user.has_permission(UserPermission.USER_READ):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Not enough permissions",
+        )
+
     user = user_service.get_user(user_id)
     if not user:
         raise HTTPException(status_code=404, detail="User not found")

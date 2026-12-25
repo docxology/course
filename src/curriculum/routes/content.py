@@ -11,7 +11,7 @@ from curriculum.content.rendering import RenderingService
 from curriculum.content.version_control import VersionControlService
 from curriculum.core.content import Content, ContentFormat, ContentStatus, ContentType
 from curriculum.core.user import User, UserPermission
-from curriculum.routes.dependencies import get_current_user
+from curriculum.routes.dependencies import get_current_user, get_optional_current_user
 
 router = APIRouter()
 
@@ -79,6 +79,7 @@ async def create_content(
         author_id=current_user.id,
         description=request.description,
         content_body=request.content_body,
+        parent_id=request.parent_id,
     )
 
     if not content:
@@ -92,10 +93,13 @@ async def create_content(
 
 
 @router.get("/{content_id}", response_model=ContentResponse)
-async def get_content(content_id: UUID = Path(..., description="Content ID")) -> ContentResponse:
+async def get_content(
+    content_id: UUID = Path(..., description="Content ID"),
+    current_user: Optional[User] = Depends(get_optional_current_user),
+) -> ContentResponse:
     """Get content by ID."""
     content = content_service.get_content(content_id)
-    if not content:
+    if not content or not _can_view_content(current_user, content):
         raise HTTPException(status_code=404, detail="Content not found")
 
     # Increment view count
@@ -202,10 +206,14 @@ async def list_content(
     status: Optional[ContentStatus] = Query(None, description="Filter by status"),
     author_id: Optional[UUID] = Query(None, description="Filter by author"),
     search: Optional[str] = Query(None, description="Search query"),
+    current_user: Optional[User] = Depends(get_optional_current_user),
 ) -> Dict[str, Any]:
     """List content with pagination and filtering."""
+    can_view_unpublished = _can_view_unpublished(current_user)
+
     if search:
         contents = content_service.search_content(search)
+        contents = [c for c in contents if _can_view_content(current_user, c)]
         return {
             "items": [_content_to_response(c) for c in contents[:page_size]],
             "total": len(contents),
@@ -213,10 +221,22 @@ async def list_content(
             "page_size": page_size,
         }
 
+    visible_status = status
+    if not can_view_unpublished:
+        if status is not None and status != ContentStatus.PUBLISHED:
+            return {
+                "items": [],
+                "total": 0,
+                "page": page,
+                "page_size": page_size,
+                "total_pages": 0,
+            }
+        visible_status = ContentStatus.PUBLISHED
+
     paged_response = content_service.list_content(
         page=page,
         page_size=page_size,
-        status=status,
+        status=visible_status,
         author_id=author_id,
     )
 
@@ -233,10 +253,11 @@ async def list_content(
 async def render_content(
     content_id: UUID,
     format: str = Query("html", description="Target format"),
+    current_user: Optional[User] = Depends(get_optional_current_user),
 ) -> Dict[str, Any]:
     """Render content in specified format."""
     content = content_service.get_content(content_id)
-    if not content:
+    if not content or not _can_view_content(current_user, content):
         raise HTTPException(status_code=404, detail="Content not found")
 
     result = rendering_service.render_content(content, format)
@@ -244,10 +265,13 @@ async def render_content(
 
 
 @router.post("/{content_id}/download")
-async def download_content(content_id: UUID) -> Dict[str, Any]:
+async def download_content(
+    content_id: UUID,
+    current_user: Optional[User] = Depends(get_optional_current_user),
+) -> Dict[str, Any]:
     """Download content (increment download count)."""
     content = content_service.get_content(content_id)
-    if not content:
+    if not content or not _can_view_content(current_user, content):
         raise HTTPException(status_code=404, detail="Content not found")
 
     content_service.increment_downloads(content_id)
@@ -259,8 +283,15 @@ async def download_content(content_id: UUID) -> Dict[str, Any]:
 
 
 @router.get("/{content_id}/versions")
-async def get_content_versions(content_id: UUID) -> Dict[str, Any]:
+async def get_content_versions(
+    content_id: UUID,
+    current_user: Optional[User] = Depends(get_optional_current_user),
+) -> Dict[str, Any]:
     """Get all versions of content."""
+    content = content_service.get_content(content_id)
+    if not content or not _can_view_content(current_user, content):
+        raise HTTPException(status_code=404, detail="Content not found")
+
     versions = version_service.get_content_versions(content_id)
 
     return {
@@ -279,9 +310,20 @@ async def get_content_versions(content_id: UUID) -> Dict[str, Any]:
 
 
 @router.get("/{content_id}/children")
-async def get_content_children(content_id: UUID) -> Dict[str, Any]:
+async def get_content_children(
+    content_id: UUID,
+    current_user: Optional[User] = Depends(get_optional_current_user),
+) -> Dict[str, Any]:
     """Get child content items."""
-    children = content_service.get_children(content_id)
+    content = content_service.get_content(content_id)
+    if not content or not _can_view_content(current_user, content):
+        raise HTTPException(status_code=404, detail="Content not found")
+
+    children = [
+        child
+        for child in content_service.get_children(content_id)
+        if _can_view_content(current_user, child)
+    ]
 
     return {
         "parent_id": str(content_id),
@@ -290,6 +332,24 @@ async def get_content_children(content_id: UUID) -> Dict[str, Any]:
 
 
 # Helper functions
+def _can_view_unpublished(current_user: Optional[User]) -> bool:
+    """Return whether the caller may list unpublished content."""
+    if current_user is None:
+        return False
+    return current_user.has_permission(
+        UserPermission.CONTENT_UPDATE
+    ) or current_user.has_permission(UserPermission.CONTENT_PUBLISH)
+
+
+def _can_view_content(current_user: Optional[User], content: Content) -> bool:
+    """Return whether the caller may read the supplied content."""
+    if current_user is not None and (
+        current_user.id == content.author_id or _can_view_unpublished(current_user)
+    ):
+        return True
+    return content.status == ContentStatus.PUBLISHED and not content.is_deleted
+
+
 def _content_to_response(content: Content) -> ContentResponse:
     """Convert Content model to response model."""
     return ContentResponse(

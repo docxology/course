@@ -1,6 +1,6 @@
 """Regression tests for security and contract audit findings."""
 
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 import pytest
 from fastapi.testclient import TestClient
@@ -295,3 +295,196 @@ class TestCredentialsInBody:
 
         assert response.status_code == 400
         assert user_service.verify_password(user.id, "SecurePass123!")
+
+
+def _auth_headers(user):
+    """Return bearer headers for a user in the shared in-memory store."""
+    token = AuthenticationService(user_service).create_access_token(user.id)
+    return {"Authorization": f"Bearer {token}"}
+
+
+@pytest.mark.integration
+class TestUserLookupAuthorization:
+    """Cover user lookup authentication and authorization (#41)."""
+
+    def test_user_lookup_requires_authentication(self, client):
+        user = _make_user([UserRole.STUDENT])
+
+        assert client.get(f"/api/v1/users/{user.id}").status_code == 401
+
+    def test_user_lookup_rejects_other_users_without_permission(self, client):
+        target = _make_user([UserRole.STUDENT])
+        caller = _make_user([UserRole.STUDENT])
+
+        response = client.get(f"/api/v1/users/{target.id}", headers=_auth_headers(caller))
+
+        assert response.status_code == 403
+
+    def test_user_lookup_allows_self_and_privileged_callers(self, client):
+        target = _make_user([UserRole.STUDENT])
+        reader = _make_user([UserRole.ADMIN])
+
+        assert (
+            client.get(f"/api/v1/users/{target.id}", headers=_auth_headers(target)).status_code
+            == 200
+        )
+        assert (
+            client.get(f"/api/v1/users/{target.id}", headers=_auth_headers(reader)).status_code
+            == 200
+        )
+
+
+@pytest.mark.integration
+class TestContentVisibility:
+    """Cover content visibility rules for drafts and deleted items (#44)."""
+
+    def test_anonymous_list_excludes_drafts(self, client):
+        author = _make_user([UserRole.INSTRUCTOR])
+        draft = _make_content(author.id)
+        published = _make_content(author.id)
+        published.status = ContentStatus.PUBLISHED
+
+        response = client.get("/api/v1/content/")
+        ids = {item["id"] for item in response.json()["items"]}
+
+        assert response.status_code == 200
+        assert str(draft.id) not in ids
+        assert str(published.id) in ids
+
+    def test_anonymous_get_hides_drafts_and_deleted_content(self, client):
+        author = _make_user([UserRole.INSTRUCTOR])
+        draft = _make_content(author.id)
+        deleted = _make_content(author.id)
+        deleted.status = ContentStatus.PUBLISHED
+        content_routes.content_service.delete_content(deleted.id)
+
+        for content_id in (draft.id, deleted.id):
+            assert client.get(f"/api/v1/content/{content_id}").status_code == 404
+            assert client.get(f"/api/v1/content/{content_id}/render").status_code == 404
+            assert client.get(f"/api/v1/content/{content_id}/versions").status_code == 404
+            assert client.get(f"/api/v1/content/{content_id}/children").status_code == 404
+
+    def test_author_can_read_draft(self, client):
+        author = _make_user([UserRole.INSTRUCTOR])
+        draft = _make_content(author.id)
+        headers = _auth_headers(author)
+
+        assert client.get(f"/api/v1/content/{draft.id}", headers=headers).status_code == 200
+        assert client.get(f"/api/v1/content/{draft.id}/render", headers=headers).status_code == 200
+
+    def test_editor_can_read_draft(self, client):
+        author = _make_user([UserRole.INSTRUCTOR])
+        reviewer = _make_user([UserRole.REVIEWER])
+        draft = _make_content(author.id)
+
+        response = client.get(f"/api/v1/content/{draft.id}", headers=_auth_headers(reviewer))
+
+        assert response.status_code == 200
+
+
+@pytest.mark.integration
+class TestAssessmentAttemptLimits:
+    """Cover server-side attempt numbering and limits (#43)."""
+
+    def test_single_attempt_assessment_rejects_second_submission(self, client, override_user):
+        instructor = _make_user([UserRole.INSTRUCTOR])
+        student = _make_user([UserRole.STUDENT])
+        assessment = assessment_routes.assessment_service.create_assessment(
+            title="One Shot", created_by=instructor.id
+        )
+        override_user(student)
+        url = f"/api/v1/assessments/{assessment.id}/submissions"
+
+        first = client.post(url)
+        second = client.post(url, params={"attempt_number": 9})
+
+        assert first.status_code == 200
+        assert first.json()["attempt_number"] == 1
+        assert second.status_code == 409
+
+    def test_attempts_allowed_limits_submissions(self, client, override_user):
+        student = _make_user([UserRole.STUDENT])
+        assessment = assessment_routes.assessment_service.create_assessment(title="Two Shots")
+        assessment.attempts_allowed = 2
+        override_user(student)
+        url = f"/api/v1/assessments/{assessment.id}/submissions"
+
+        numbers = [client.post(url).json()["attempt_number"] for _ in range(2)]
+        third = client.post(url)
+
+        assert numbers == [1, 2]
+        assert third.status_code == 409
+
+
+@pytest.mark.integration
+class TestCreateFieldsPersisted:
+    """Cover create endpoints persisting supplied fields (#46)."""
+
+    def test_content_parent_id_persists(self, client):
+        instructor = _make_user([UserRole.INSTRUCTOR])
+        headers = _auth_headers(instructor)
+        parent = content_routes.content_service.create_content(
+            title="Parent",
+            content_type=ContentType.COURSE,
+            format=ContentFormat.MARKDOWN,
+            author_id=instructor.id,
+        )
+
+        response = client.post(
+            "/api/v1/content/",
+            headers=headers,
+            json={
+                "title": "Child",
+                "content_type": "module",
+                "format": "markdown",
+                "parent_id": str(parent.id),
+            },
+        )
+
+        assert response.status_code == 200
+        children = client.get(f"/api/v1/content/{parent.id}/children", headers=headers).json()
+        assert [child["id"] for child in children["children"]] == [response.json()["id"]]
+
+    def test_assessment_instructions_and_creator_persist(self, client, override_user):
+        instructor = _make_user([UserRole.INSTRUCTOR])
+        override_user(instructor)
+
+        response = client.post(
+            "/api/v1/assessments/",
+            json={"title": "Quiz", "instructions": "Answer all questions"},
+        )
+
+        assert response.status_code == 200
+        assert response.json()["instructions"] == "Answer all questions"
+        assessment = assessment_routes.assessment_service.get_assessment(
+            UUID(response.json()["id"])
+        )
+        assert assessment is not None
+        assert assessment.created_by == instructor.id
+
+    def test_question_difficulty_and_explanation_persist(self, client, override_user):
+        instructor = _make_user([UserRole.INSTRUCTOR])
+        override_user(instructor)
+        assessment = assessment_routes.assessment_service.create_assessment(title="Quiz")
+
+        created = client.post(
+            f"/api/v1/assessments/{assessment.id}/questions",
+            json={
+                "title": "Q1",
+                "question_text": "1 + 1?",
+                "question_type": "multiple_choice",
+                "points": 1.0,
+                "correct_answer": "2",
+                "options": [{"id": "2", "text": "Two"}],
+                "difficulty": "hard",
+                "explanation": "Basic addition",
+            },
+        )
+
+        assert created.status_code == 200
+        assert created.json()["difficulty"] == "hard"
+        assert created.json()["explanation"] == "Basic addition"
+
+        listed = client.get(f"/api/v1/assessments/{assessment.id}/questions")
+        assert listed.json()[0]["difficulty"] == "hard"
+        assert listed.json()[0]["explanation"] == "Basic addition"

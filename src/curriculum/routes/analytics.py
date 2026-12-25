@@ -158,8 +158,17 @@ async def get_user_report(
 
 
 @router.get("/content/{content_id}/report", response_model=ContentReportResponse)
-async def get_content_report(content_id: UUID) -> ContentReportResponse:
+async def get_content_report(
+    content_id: UUID,
+    current_user: User = Depends(get_current_user),
+) -> ContentReportResponse:
     """Get analytics report for content."""
+    if not current_user.has_permission(UserPermission.ANALYTICS_VIEW):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Not enough permissions",
+        )
+
     report = analytics_service.generate_content_report(content_id)
 
     return ContentReportResponse(
@@ -198,8 +207,15 @@ async def get_content_events(
     content_id: UUID,
     event_type: Optional[EventType] = Query(None, description="Filter by event type"),
     limit: int = Query(100, ge=1, le=1000, description="Maximum number of events"),
+    current_user: User = Depends(get_current_user),
 ) -> List[EventResponse]:
     """Get events for specific content."""
+    if not current_user.has_permission(UserPermission.ANALYTICS_VIEW):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Not enough permissions",
+        )
+
     events = analytics_service.get_events_by_content(content_id, event_type, limit)
 
     return [_event_to_response(e) for e in events]
