@@ -18,3 +18,12 @@ Use the [documentation index](index.md) to browse the full guide.
   [AST inventory](generated/index.json) and [model analysis](generated/llm_analysis_md/README.md).
 - **Trace a past review.** Find the repository review and its recorded fixes
   in the [review archive](archive/README.md).
+
+## Repository standard and navigation
+
+- [documentation-index.md](documentation-index.md) — complete index of repository and standard documents
+- [repository-standard.md](repository-standard.md) — docxology public-repository standard followed here
+- [verification.md](verification.md) — reproducible verification commands and scope
+- [guides/getting-started.md](guides/getting-started.md) · [guides/testing.md](guides/testing.md) · [guides/manuscript-rendering.md](guides/manuscript-rendering.md) · [guides/versioning-and-releases.md](guides/versioning-and-releases.md)
+- [manuscript/README.md](manuscript/README.md) — manuscript sources and build/validation notes
+- [api/README.md](api/README.md) — API reference index

@@ -9,3 +9,4 @@ authors:
 repository-code: "https://github.com/docxology/course"
 abstract: "Curriculum Repository System: a FastAPI platform for authoring and delivering courses, modules and lessons in Markdown, HTML, LaTeX, PDF and SCORM, backed by PostgreSQL, MongoDB, Redis and Elasticsearch, with auto-graded assessments, xAPI analytics, Dublin Core metadata and JWT role-based access."
 license: MIT
+version: 0.1.0
