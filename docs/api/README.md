@@ -1,33 +1,53 @@
-# Course API index
+# API reference — Curriculum Repository System
 
-The Python distribution is `curriculum-repository`. The import is `curriculum`
-and the installed command is `curriculum-server`. Start with the [quickstart](../quickstart.md)
-or the [library walkthrough](../library.md).
+This directory documents the public API surface of Curriculum Repository System.
 
-## Python compatibility exports
+- [index.md](index.md) — generated module/function/class index (source: `scripts/build_api_docs.py`)
+- Regenerate with `python scripts/build_api_docs.py --write`
+- Verify freshness with `python scripts/build_api_docs.py --check`
 
-The [package initializer](https://github.com/docxology/course/blob/main/src/curriculum/__init__.py)
-declares the root exports below. Use the linked module guides for behavior
-and package-level imports. The service objects and data models can be used
-without starting the HTTP application.
+## Source surfaces
 
-| Area | Root exports |
-| --- | --- |
-| [Configuration and utilities](../reference/modules/tools.md) | `__version__`, `__author__`, `settings`, `tools` |
-| [Core records](../reference/modules/core.md) | `BaseEntity`, `PagedResponse`, `Content`, `ContentVersion`, `ContentStatus`, `ContentFormat`, `ContentType`, `Metadata`, `DublinCore`, `LRMIMetadata`, `ResourceType`, `User`, `UserRole`, `UserPermission`, `ContentAnalytics`, `UserAnalytics`, `SessionAnalytics`, `TimestampMixin`, `UUIDMixin`, `SoftDeleteMixin` |
-| [Learning and assessment](../reference/modules/learning.md) | `LearningEvent`, `AnalyticsReport`, `ActivityVerb`, `EventType`, `DeviceType`, `Assessment`, `Question`, `Submission`, `SubmissionResult`, `QuestionType`, `DifficultyLevel`, `GradingStatus`, `AssessmentService`, `AnalyticsService`, `StudyToolsService`, `ProgressService` |
-| [Content](../reference/modules/content.md) and [generation](../reference/modules/content_generation.md) | `ContentService`, `MetadataService`, `RenderingService`, `VersionControlService`, `ContentGeneratorService`, `ContentWorkflowService`, `ContentQualityService` |
-| [Users](../reference/modules/users.md) and [teachers](../reference/modules/teachers.md) | `UserService`, `AuthenticationService`, `TeacherService`, `CourseManagementService`, `StudentManagementService` |
-| [Search and course sites](../reference/modules/search.md) | `SearchService`, `WebsiteService`, `VisualizationService` |
-| [AI-assisted learning](../reference/modules/ai.md) | `ResearchToolsService`, `AIFeaturesService`, `ContentCreationService` |
-| [Communication](../reference/modules/communication.md), [accessibility](../reference/modules/accessibility.md), and [mobile](../reference/modules/mobile.md) | `CommunicationService`, `CollaborationService`, `AccessibilityService`, `MobileService`, `OfflineService` |
-| [Integration and export](../reference/modules/integration.md) | `ExportService`, `GamificationService`, `DistributionService`, `IntegrationService` |
-| [Documentation generator](../reference/modules/documentation.md) | `DocumentationGeneratorService` |
+- `src/curriculum/__init__.py`
+- `src/curriculum/accessibility/__init__.py`
+- `src/curriculum/accessibility/accessibility.py`
+- `src/curriculum/ai/__init__.py`
+- `src/curriculum/ai/ai_features.py`
+- `src/curriculum/ai/content_creation.py`
+- `src/curriculum/ai/research.py`
+- `src/curriculum/cli.py`
+- `src/curriculum/communication/__init__.py`
+- `src/curriculum/communication/collaboration.py`
+- `src/curriculum/communication/communication.py`
+- `src/curriculum/config.py`
+- `src/curriculum/content/__init__.py`
+- `src/curriculum/content/content.py`
+- `src/curriculum/content/metadata.py`
+- `src/curriculum/content/rendering.py`
+- `src/curriculum/content/version_control.py`
+- `src/curriculum/content_generation/__init__.py`
+- `src/curriculum/content_generation/generator.py`
+- `src/curriculum/content_generation/quality.py`
+- `src/curriculum/content_generation/workflow.py`
+- `src/curriculum/core/__init__.py`
+- `src/curriculum/core/analytics.py`
+- `src/curriculum/core/assessment.py`
+- `src/curriculum/core/base.py`
+- `src/curriculum/core/content.py`
+- `src/curriculum/core/metadata.py`
+- `src/curriculum/core/user.py`
+- `src/curriculum/db/__init__.py`
+- `src/curriculum/db/base.py`
+- `src/curriculum/db/mongodb.py`
+- `src/curriculum/db/postgresql.py`
+- `src/curriculum/documentation/__init__.py`
+- `src/curriculum/documentation/generator.py`
+- `src/curriculum/integration/__init__.py`
+- `src/curriculum/integration/distribution.py`
+- `src/curriculum/integration/export.py`
+- `src/curriculum/integration/gamification.py`
+- `src/curriculum/integration/integration.py`
+- `src/curriculum/learning/__init__.py`
 
-## HTTP and command interfaces
-
-Use `curriculum-server serve` to start the development app.
-The [HTTP reference](../reference/api.md) shows the generated OpenAPI entry
-points and route groups. The [architecture guide](../architecture.md) maps
-the routers to services and explains local state. See the
-[development guide](../development/testing.md) for the site and test commands.
+The repository overview in [`../../README.md`](../../README.md) and
+[`../README.md`](../README.md) provides usage context.
