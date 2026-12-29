@@ -44,6 +44,7 @@ nav:
     - Reproduce: development/manuscript.md
 exclude_docs: |
   /README.md
+  /api/README.md
   /AGENTS.md
   /development/AGENTS.md
   /reference/AGENTS.md

@@ -137,7 +137,7 @@ async def update_content(
     # Update tags if provided
     if request.tags is not None:
         # Clear existing tags and add new ones
-        for tag in content.tags:
+        for tag in list(content.tags):
             content_service.remove_tag(content_id, tag)
         for tag in request.tags:
             content_service.add_tag(content_id, tag)
@@ -211,33 +211,19 @@ async def list_content(
     """List content with pagination and filtering."""
     can_view_unpublished = _can_view_unpublished(current_user)
 
-    if search:
-        contents = content_service.search_content(search)
-        contents = [c for c in contents if _can_view_content(current_user, c)]
-        return {
-            "items": [_content_to_response(c) for c in contents[:page_size]],
-            "total": len(contents),
-            "page": 1,
-            "page_size": page_size,
-        }
-
-    visible_status = status
-    if not can_view_unpublished:
-        if status is not None and status != ContentStatus.PUBLISHED:
-            return {
-                "items": [],
-                "total": 0,
-                "page": page,
-                "page_size": page_size,
-                "total_pages": 0,
-            }
-        visible_status = ContentStatus.PUBLISHED
+    def visible(item: Content) -> bool:
+        # Search also permits authors to find their own drafts.
+        if search:
+            return _can_view_content(current_user, item)
+        return can_view_unpublished or item.status == ContentStatus.PUBLISHED
 
     paged_response = content_service.list_content(
         page=page,
         page_size=page_size,
-        status=visible_status,
+        status=status,
         author_id=author_id,
+        search=search,
+        visible=visible,
     )
 
     return {

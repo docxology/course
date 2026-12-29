@@ -9,7 +9,7 @@ uv sync --locked --extra dev
 uv run --no-sync pytest tests/ -m 'not integration and not slow' -q
 ```
 
-- Documentation map: [../README.md](../README.md)
+- Documentation map: [Documentation overview](../index.md)
 - Verification commands: [../verification.md](../verification.md)
 - Standard contract: [../repository-standard.md](../repository-standard.md)
 - Manuscript: [../manuscript/README.md](../manuscript/README.md)

@@ -4,7 +4,7 @@ from typing import Any, Dict, List, Optional
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from curriculum.core.assessment import (
     Assessment,
@@ -31,7 +31,7 @@ class CreateAssessmentRequest(BaseModel):
     description: Optional[str] = None
     instructions: Optional[str] = None
     content_id: Optional[UUID] = None
-    time_limit: Optional[int] = None
+    time_limit: Optional[int] = Field(default=None, gt=0, description="Time limit in minutes")
     attempts_allowed: int = 1
 
 
@@ -263,8 +263,8 @@ async def submit_answer(
 
     if not updated_submission:
         raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Failed to submit answer",
+            status_code=status.HTTP_409_CONFLICT,
+            detail="Submission has already been submitted or its time limit has elapsed",
         )
 
     return {"message": "Answer submitted successfully"}
@@ -289,8 +289,8 @@ async def submit_assessment(
     updated_submission = assessment_service.submit_assessment(submission_id)
     if not updated_submission:
         raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Failed to submit assessment",
+            status_code=status.HTTP_409_CONFLICT,
+            detail="Submission has already been submitted or its time limit has elapsed",
         )
 
     # Auto-grade if possible

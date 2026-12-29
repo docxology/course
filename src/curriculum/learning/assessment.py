@@ -155,11 +155,29 @@ class AssessmentService:
         """Get submission by ID."""
         return self._submissions.get(submission_id)
 
+    def _open_submission(self, submission_id: UUID) -> Optional[Submission]:
+        """Find an editable attempt before modifying its answers or grading state."""
+        submission = self.get_submission(submission_id)
+        if submission is None or submission.submitted_at is not None:
+            return None
+
+        assessment = self.get_assessment(submission.assessment_id)
+        if assessment is None:
+            return None
+        if assessment.time_limit is not None:
+            elapsed = datetime.now(timezone.utc) - submission.started_at
+            if elapsed.total_seconds() >= assessment.time_limit * 60:
+                return None
+        return submission
+
     def submit_answer(
         self, submission_id: UUID, question_id: Union[UUID, str], answer: Any
     ) -> Optional[Submission]:
-        """Submit an answer for a question."""
-        submission = self.get_submission(submission_id)
+        """Submit an answer for a question.
+
+        Return ``None`` for a missing, submitted or expired attempt.
+        """
+        submission = self._open_submission(submission_id)
         if not submission:
             return None
 
@@ -167,8 +185,11 @@ class AssessmentService:
         return submission
 
     def submit_assessment(self, submission_id: UUID) -> Optional[Submission]:
-        """Submit the complete assessment."""
-        submission = self.get_submission(submission_id)
+        """Submit the complete assessment.
+
+        Return ``None`` for a missing, submitted or expired attempt.
+        """
+        submission = self._open_submission(submission_id)
         if not submission:
             return None
 
@@ -179,9 +200,12 @@ class AssessmentService:
     def grade_submission(
         self, submission_id: UUID, grader_id: Optional[UUID] = None
     ) -> Optional[Submission]:
-        """Grade a submission (auto-grade when possible)."""
+        """Grade a submission (auto-grade when possible).
+
+        Return ``None`` until the learner has finalized the attempt.
+        """
         submission = self.get_submission(submission_id)
-        if not submission:
+        if submission is None or submission.submitted_at is None:
             return None
 
         assessment = self.get_assessment(submission.assessment_id)

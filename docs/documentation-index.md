@@ -6,10 +6,10 @@ Python toolkit for organizing learning materials, scoring assessments, recording
 
 | Document | Purpose |
 | --- | --- |
-| [README.md](README.md) | Documentation front door |
+| [Site overview](index.md) | Documentation front door |
 | [repository-standard.md](repository-standard.md) | docxology public-repository standard |
 | [verification.md](verification.md) | Reproducible verification commands |
-| [README.md](../README.md) | Repository front door |
+| [README.md](https://github.com/docxology/course/blob/main/README.md) | Repository front door |
 
 ## Guides
 
@@ -25,9 +25,9 @@ Python toolkit for organizing learning materials, scoring assessments, recording
 | Document | Purpose |
 | --- | --- |
 | [`AGENTS.md`](AGENTS.md) | repository documentation |
-| [`README.md`](README.md) | repository documentation |
+| [`README.md`](https://github.com/docxology/course/blob/main/docs/README.md) | repository documentation |
 | [`api/AGENTS.md`](api/AGENTS.md) | repository documentation |
-| [`api/README.md`](api/README.md) | repository documentation |
+| [`api/README.md`](https://github.com/docxology/course/blob/main/docs/api/README.md) | repository documentation |
 | [`api/index.md`](api/index.md) | repository documentation |
 | [`architecture.md`](architecture.md) | repository documentation |
 | [`archive/AGENTS.md`](archive/AGENTS.md) | repository documentation |
@@ -165,7 +165,7 @@ Python toolkit for organizing learning materials, scoring assessments, recording
 | [`generated/llm_analysis_md/by_domain/tools/module_tools_security.md`](generated/llm_analysis_md/by_domain/tools/module_tools_security.md) | repository documentation |
 | [`generated/llm_analysis_md/by_domain/tools/module_tools_validators.md`](generated/llm_analysis_md/by_domain/tools/module_tools_validators.md) | repository documentation |
 | [`generated/llm_analysis_md/cross_references/dependency_graph.md`](generated/llm_analysis_md/cross_references/dependency_graph.md) | repository documentation |
-| [`generated/llm_analysis_md/index.md`](generated/llm_analysis_md/index.md) | repository documentation |
+| [`generated/llm_analysis_md/index.md`](https://github.com/docxology/course/blob/main/docs/generated/llm_analysis_md/index.md) | repository documentation |
 | [`generated/modules/accessibility.md`](generated/modules/accessibility.md) | repository documentation |
 | [`generated/modules/accessibility_accessibility.md`](generated/modules/accessibility_accessibility.md) | repository documentation |
 | [`generated/modules/ai.md`](generated/modules/ai.md) | repository documentation |
@@ -240,10 +240,7 @@ Python toolkit for organizing learning materials, scoring assessments, recording
 | [`manuscript/00_abstract.md`](manuscript/00_abstract.md) | repository documentation |
 | [`manuscript/01_introduction.md`](manuscript/01_introduction.md) | repository documentation |
 | [`manuscript/02_design.md`](manuscript/02_design.md) | repository documentation |
-| [`manuscript/02_methods.md`](manuscript/02_methods.md) | repository documentation |
 | [`manuscript/03_methods.md`](manuscript/03_methods.md) | repository documentation |
-| [`manuscript/03_results.md`](manuscript/03_results.md) | repository documentation |
-| [`manuscript/04_discussion.md`](manuscript/04_discussion.md) | repository documentation |
 | [`manuscript/04_results.md`](manuscript/04_results.md) | repository documentation |
 | [`manuscript/05_discussion.md`](manuscript/05_discussion.md) | repository documentation |
 | [`manuscript/06_conclusion.md`](manuscript/06_conclusion.md) | repository documentation |
@@ -256,7 +253,7 @@ Python toolkit for organizing learning materials, scoring assessments, recording
 | [`reference/README.md`](reference/README.md) | repository documentation |
 | [`reference/api.md`](reference/api.md) | repository documentation |
 | [`reference/modules/AGENTS.md`](reference/modules/AGENTS.md) | repository documentation |
-| [`reference/modules/README.md`](reference/modules/README.md) | repository documentation |
+| [`reference/modules/README.md`](https://github.com/docxology/course/blob/main/docs/reference/modules/README.md) | repository documentation |
 | [`reference/modules/accessibility.md`](reference/modules/accessibility.md) | repository documentation |
 | [`reference/modules/ai.md`](reference/modules/ai.md) | repository documentation |
 | [`reference/modules/communication.md`](reference/modules/communication.md) | repository documentation |
@@ -280,6 +277,6 @@ Python toolkit for organizing learning materials, scoring assessments, recording
 ## Manuscript and API
 
 - [manuscript/README.md](manuscript/README.md) — manuscript sources, validation and rendering
-- [api/README.md](api/README.md) — API reference overview
+- [API reference](reference/api.md) — API reference overview
 - [api/index.md](api/index.md) — generated API index
 - [releases/v0.1.0.md](releases/v0.1.0.md) — release notes

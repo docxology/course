@@ -1,6 +1,6 @@
 """Content management service."""
 
-from typing import List, Optional
+from typing import Callable, List, Optional
 from uuid import UUID
 
 from curriculum.core.base import PagedResponse
@@ -11,6 +11,15 @@ from curriculum.core.content import (
     ContentType,
     ContentVersion,
 )
+
+
+def _matches_search(content: Content, query_lower: str) -> bool:
+    """Share case-insensitive matching between listing and bounded search."""
+    return (
+        query_lower in content.title.lower()
+        or query_lower in (content.description or "").lower()
+        or any(query_lower in tag.lower() for tag in content.tags)
+    )
 
 
 class ContentService:
@@ -161,6 +170,9 @@ class ContentService:
         page_size: int = 20,
         status: Optional[ContentStatus] = None,
         author_id: Optional[UUID] = None,
+        *,
+        search: Optional[str] = None,
+        visible: Optional[Callable[[Content], bool]] = None,
     ) -> PagedResponse:
         """List content with pagination and filtering.
 
@@ -169,6 +181,8 @@ class ContentService:
             page_size: Number of items per page
             status: Optional filter by content status
             author_id: Optional filter by author ID
+            search: Optional substring of a title, description or tag
+            visible: Optional access predicate applied before counting and paging
 
         Returns:
             PagedResponse containing items, total count, and pagination info
@@ -186,6 +200,12 @@ class ContentService:
         # Filter out deleted
         contents = [c for c in contents if not c.is_deleted]
 
+        if search:
+            query_lower = search.lower()
+            contents = [c for c in contents if _matches_search(c, query_lower)]
+        if visible is not None:
+            contents = [c for c in contents if visible(c)]
+
         # Pagination
         total = len(contents)
         start = (page - 1) * page_size
@@ -195,7 +215,7 @@ class ContentService:
         return PagedResponse.create(items=items, total=total, page=page, page_size=page_size)
 
     def search_content(self, query: str, limit: int = 20) -> List[Content]:
-        """Search content by title and description.
+        """Search content by title, description and tags.
 
         Args:
             query: Search query string
@@ -211,11 +231,7 @@ class ContentService:
             if content.is_deleted:
                 continue
 
-            if query_lower in content.title.lower():
-                results.append(content)
-            elif content.description and query_lower in content.description.lower():
-                results.append(content)
-            elif any(query_lower in tag.lower() for tag in content.tags):
+            if _matches_search(content, query_lower):
                 results.append(content)
 
             if len(results) >= limit:

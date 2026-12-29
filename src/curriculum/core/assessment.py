@@ -53,7 +53,7 @@ class Assessment(BaseEntity):
     created_by: Optional[UUID] = None
 
     # Assessment settings
-    time_limit: Optional[int] = None  # minutes
+    time_limit: Optional[int] = Field(default=None, gt=0, description="Time limit in minutes")
     attempts_allowed: int = 1
     passing_score: float = 70.0  # percentage
     is_proctored: bool = False
@@ -122,7 +122,8 @@ class Question(BaseEntity):
                 )
             return 0.0
         elif self.question_type == QuestionType.CODING:
-            # Placeholder for code evaluation
+            if not isinstance(submitted_answer, str):
+                return 0.0
             return self._grade_coding_submission(submitted_answer)
         else:
             # Essay, file upload, peer review - manual grading required
