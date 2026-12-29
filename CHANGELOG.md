@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Reject answer changes and repeat submissions after an attempt closes. Enforce
+  positive minute limits from the start of each timed attempt. Grade only
+  submitted attempts and award zero for omitted or non-string coding answers (#50).
+- Replace the full tag list on updates and apply visibility, status and author
+  filters before paging content searches (#51, #52).
+- Align manuscript links with the current numbered sources (#53).
+- Record UTC progress updates, first access and attempts per learner and item (#54).
+
 ### Security hardening (#34–#39)
 
 - Restrict public registration to student accounts and require `USER_CREATE`

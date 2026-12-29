@@ -1,5 +1,6 @@
 """Progress tracking and learning paths service."""
 
+from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
 from uuid import UUID, uuid4
 
@@ -29,15 +30,17 @@ class ProgressService:
             else completion_status
         )
 
+        previous = self._user_progress.get(progress_key, {})
+        now = datetime.now(timezone.utc).isoformat()
         progress_data = {
             "user_id": str(user_id),
             "content_id": str(content_id),
             "progress_percentage": progress_percentage,
             "time_spent": time_spent,
             "completion_status": resolved_status,
-            "last_updated": "2024-01-01T00:00:00Z",
-            "attempts": 1,
-            "first_accessed": "2024-01-01T00:00:00Z",
+            "last_updated": now,
+            "attempts": previous.get("attempts", 0) + 1,
+            "first_accessed": previous.get("first_accessed", now),
         }
 
         self._user_progress[progress_key] = progress_data
