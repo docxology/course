@@ -64,11 +64,12 @@ class TestConfig:
 
     def test_settings_defaults(self):
         """Test default values for settings."""
+        from curriculum import __version__
         from curriculum.config import settings
 
         # Check some default values
         assert settings.app_name == "CurriculumRepository"
-        assert settings.app_version == "0.1.0"
+        assert settings.app_version == __version__ == "2026.12.29"
         assert settings.environment == "development"
         assert settings.debug is False
         assert settings.log_level == "INFO"

@@ -1,6 +1,6 @@
 """Curriculum Repository System public compatibility exports."""
 
-__version__ = "0.1.0"
+__version__ = "2026.12.29"
 __author__ = "Curriculum Repository Team"
 from curriculum import tools
 from curriculum.accessibility import (
