@@ -2,8 +2,8 @@
 
 All notable changes to this project will be documented in this file.
 
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
-and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
+New development uses calendar versions.
 
 ## [Unreleased]
 
@@ -90,6 +90,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Duplicate fixture definitions across test files
 - Missing dependency declarations
 - Inconsistent test patterns and assertions
+
+## [2026.12.29] (planned)
+
+### Changed
+
+- Align the application default, package, citation and manuscript with the planned calendar version. Generate the API index version from project metadata.
 
 ## [0.1.0] - 2025-01-01
 
