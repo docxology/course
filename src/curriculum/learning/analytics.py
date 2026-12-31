@@ -62,6 +62,11 @@ class AnalyticsService:
             user_stats.total_study_time = user_stats.total_time_spent // 60
         user_stats.update_timestamp()
 
+        # Content view aggregates are owned by the common event recorder so
+        # equivalent events from any endpoint update them exactly once.
+        if event.event_type == EventType.CONTENT_VIEW:
+            self._update_content_analytics(object_id, user_id, duration=duration)
+
         return event
 
     def track_content_view(
@@ -81,9 +86,6 @@ class AnalyticsService:
             duration=duration,
         )
         event.device_type = device_type
-
-        # Update content analytics
-        self._update_content_analytics(content_id, user_id, duration=duration)
 
         return event
 
@@ -314,6 +316,55 @@ class AnalyticsService:
             "average_score": analytics.average_score if analytics else None,
             "completion_rate": analytics.completion_rate if analytics else None,
             "last_active": analytics.last_active_at if analytics else None,
+        }
+
+    def generate_dashboard_overview(self) -> Dict[str, Any]:
+        """Aggregate dashboard overview metrics from recorded analytics."""
+        content_analytics = list(self._content_analytics.values())
+        total_views = sum(item.total_views for item in content_analytics)
+        total_assessments = len(
+            [event for event in self._events if event.event_type == EventType.ASSESSMENT_SUBMIT]
+        )
+
+        completion_rates = [
+            item.completion_rate for item in content_analytics if item.completion_rate is not None
+        ]
+        average_completion_rate: Optional[float] = None
+        if completion_rates:
+            average_completion_rate = sum(completion_rates) / len(completion_rates)
+
+        top_content = [
+            {
+                "content_id": str(item.content_id),
+                "total_views": item.total_views,
+                "unique_viewers": item.unique_viewers,
+            }
+            for item in sorted(content_analytics, key=lambda item: item.total_views, reverse=True)[
+                :5
+            ]
+        ]
+        recent_events = sorted(self._events, key=lambda event: event.created_at, reverse=True)[:10]
+        recent_activity = [
+            {
+                "id": str(event.id),
+                "user_id": str(event.user_id),
+                "verb": event.verb.value,
+                "event_type": event.event_type.value,
+                "object_id": str(event.object_id),
+                "object_type": event.object_type,
+                "timestamp": event.created_at.isoformat(),
+            }
+            for event in recent_events
+        ]
+
+        return {
+            "total_users": len(self._user_analytics),
+            "total_content": len(content_analytics),
+            "total_views": total_views,
+            "total_assessments": total_assessments,
+            "average_completion_rate": average_completion_rate,
+            "top_content": top_content,
+            "recent_activity": recent_activity,
         }
 
     def generate_content_report(self, content_id: UUID) -> Dict[str, Any]:
