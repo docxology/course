@@ -1,0 +1,4121 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://docxology.github.io/course/api/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>API Reference — Course, a typed curriculum repository - Curriculum Repository</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#api-reference-course-a-typed-curriculum-repository" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Curriculum Repository" class="md-header__button md-logo" aria-label="Curriculum Repository" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Curriculum Repository
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              API Reference — Course, a typed curriculum repository
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/docxology/course" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Curriculum Repository" class="md-nav__button md-logo" aria-label="Curriculum Repository" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Curriculum Repository
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/docxology/course" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quickstart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Library walkthrough
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Module reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/modules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/modules/accessibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accessibility
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/modules/ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI-assisted learning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/modules/communication/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Communication and collaboration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/modules/content/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Content
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/modules/content_generation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Content generation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/modules/core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/modules/db/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Database adapters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/modules/documentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Documentation generator
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/modules/integration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integrations and export
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/modules/learning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Learning and assessment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/modules/mobile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mobile and offline
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/modules/routes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HTTP routes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/modules/search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Search and course sites
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/modules/teachers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Teacher workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/modules/tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Utilities
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/modules/users/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Users
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Development
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../development/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../development/testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tests and docs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manuscript
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Manuscript
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../manuscript/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Source index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../manuscript/00_abstract/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Abstract
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../manuscript/01_introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../manuscript/02_design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../manuscript/03_methods/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Methods
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../manuscript/04_results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Results
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../manuscript/05_discussion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Discussion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../manuscript/06_conclusion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conclusion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../manuscript/99_references/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    References
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../development/manuscript/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reproduce
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#source-modules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Source modules
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curriculum__init__" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        curriculum.__init__
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curriculumaccessibility__init__" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        curriculum.accessibility.__init__
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curriculumaccessibilityaccessibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        curriculum.accessibility.accessibility
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curriculumai__init__" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        curriculum.ai.__init__
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curriculumaiai_features" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        curriculum.ai.ai_features
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curriculumaicontent_creation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        curriculum.ai.content_creation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curriculumairesearch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        curriculum.ai.research
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curriculumcli" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        curriculum.cli
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curriculumcommunication__init__" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        curriculum.communication.__init__
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curriculumcommunicationcollaboration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        curriculum.communication.collaboration
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curriculumcommunicationcommunication" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        curriculum.communication.communication
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curriculumconfig" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        curriculum.config
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curriculumcontent__init__" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        curriculum.content.__init__
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curriculumcontentcontent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        curriculum.content.content
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curriculumcontentmetadata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        curriculum.content.metadata
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curriculumcontentrendering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        curriculum.content.rendering
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curriculumcontentversion_control" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        curriculum.content.version_control
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curriculumcontent_generation__init__" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        curriculum.content_generation.__init__
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curriculumcontent_generationgenerator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        curriculum.content_generation.generator
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curriculumcontent_generationquality" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        curriculum.content_generation.quality
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curriculumcontent_generationworkflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        curriculum.content_generation.workflow
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curriculumcore__init__" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        curriculum.core.__init__
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curriculumcoreanalytics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        curriculum.core.analytics
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curriculumcoreassessment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        curriculum.core.assessment
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curriculumcorebase" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        curriculum.core.base
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curriculumcorecontent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        curriculum.core.content
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curriculumcoremetadata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        curriculum.core.metadata
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curriculumcoreuser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        curriculum.core.user
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curriculumdb__init__" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        curriculum.db.__init__
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curriculumdbbase" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        curriculum.db.base
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curriculumdbmongodb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        curriculum.db.mongodb
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curriculumdbpostgresql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        curriculum.db.postgresql
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curriculumdocumentation__init__" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        curriculum.documentation.__init__
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curriculumdocumentationgenerator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        curriculum.documentation.generator
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curriculumintegration__init__" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        curriculum.integration.__init__
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curriculumintegrationdistribution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        curriculum.integration.distribution
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curriculumintegrationexport" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        curriculum.integration.export
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curriculumintegrationgamification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        curriculum.integration.gamification
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curriculumintegrationintegration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        curriculum.integration.integration
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curriculumlearning__init__" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        curriculum.learning.__init__
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curriculumlearninganalytics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        curriculum.learning.analytics
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curriculumlearningassessment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        curriculum.learning.assessment
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curriculumlearningprogress" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        curriculum.learning.progress
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curriculumlearningstudy_tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        curriculum.learning.study_tools
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curriculummobile__init__" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        curriculum.mobile.__init__
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curriculummobilemobile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        curriculum.mobile.mobile
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curriculummobileoffline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        curriculum.mobile.offline
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curriculumorchestration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        curriculum.orchestration
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curriculumroutes__init__" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        curriculum.routes.__init__
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curriculumroutesanalytics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        curriculum.routes.analytics
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curriculumroutesassessments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        curriculum.routes.assessments
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curriculumroutescontent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        curriculum.routes.content
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curriculumroutesdependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        curriculum.routes.dependencies
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curriculumroutesmain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        curriculum.routes.main
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curriculumroutesusers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        curriculum.routes.users
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curriculumsearch__init__" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        curriculum.search.__init__
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curriculumsearchsearch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        curriculum.search.search
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curriculumsearchvisualization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        curriculum.search.visualization
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curriculumsearchwebsite" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        curriculum.search.website
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curriculumteachers__init__" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        curriculum.teachers.__init__
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curriculumteacherscourse_management" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        curriculum.teachers.course_management
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curriculumteachersstudent_management" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        curriculum.teachers.student_management
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curriculumteachersteacher" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        curriculum.teachers.teacher
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curriculumtools__init__" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        curriculum.tools.__init__
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curriculumtoolsfile_handling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        curriculum.tools.file_handling
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curriculumtoolsformatters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        curriculum.tools.formatters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curriculumtoolslogging_config" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        curriculum.tools.logging_config
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curriculumtoolssecurity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        curriculum.tools.security
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curriculumtoolsvalidators" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        curriculum.tools.validators
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curriculumusers__init__" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        curriculum.users.__init__
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curriculumusersuser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        curriculum.users.user
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="api-reference-course-a-typed-curriculum-repository">API Reference — Course, a typed curriculum repository</h1>
+<blockquote>
+<p>Generated by <code>scripts/build_api_docs.py --write</code> from the repository source.
+Do not edit by hand; verify with <code>python scripts/build_api_docs.py --check</code>.</p>
+</blockquote>
+<p>Package version: <code>2026.12.29</code></p>
+<h2 id="source-modules">Source modules</h2>
+<ul>
+<li><code>curriculum.__init__</code> — <code>src/curriculum/__init__.py</code></li>
+<li><code>curriculum.accessibility.__init__</code> — <code>src/curriculum/accessibility/__init__.py</code></li>
+<li><code>curriculum.accessibility.accessibility</code> — <code>src/curriculum/accessibility/accessibility.py</code></li>
+<li><code>curriculum.ai.__init__</code> — <code>src/curriculum/ai/__init__.py</code></li>
+<li><code>curriculum.ai.ai_features</code> — <code>src/curriculum/ai/ai_features.py</code></li>
+<li><code>curriculum.ai.content_creation</code> — <code>src/curriculum/ai/content_creation.py</code></li>
+<li><code>curriculum.ai.research</code> — <code>src/curriculum/ai/research.py</code></li>
+<li><code>curriculum.cli</code> — <code>src/curriculum/cli.py</code></li>
+<li><code>curriculum.communication.__init__</code> — <code>src/curriculum/communication/__init__.py</code></li>
+<li><code>curriculum.communication.collaboration</code> — <code>src/curriculum/communication/collaboration.py</code></li>
+<li><code>curriculum.communication.communication</code> — <code>src/curriculum/communication/communication.py</code></li>
+<li><code>curriculum.config</code> — <code>src/curriculum/config.py</code></li>
+<li><code>curriculum.content.__init__</code> — <code>src/curriculum/content/__init__.py</code></li>
+<li><code>curriculum.content.content</code> — <code>src/curriculum/content/content.py</code></li>
+<li><code>curriculum.content.metadata</code> — <code>src/curriculum/content/metadata.py</code></li>
+<li><code>curriculum.content.rendering</code> — <code>src/curriculum/content/rendering.py</code></li>
+<li><code>curriculum.content.version_control</code> — <code>src/curriculum/content/version_control.py</code></li>
+<li><code>curriculum.content_generation.__init__</code> — <code>src/curriculum/content_generation/__init__.py</code></li>
+<li><code>curriculum.content_generation.generator</code> — <code>src/curriculum/content_generation/generator.py</code></li>
+<li><code>curriculum.content_generation.quality</code> — <code>src/curriculum/content_generation/quality.py</code></li>
+<li><code>curriculum.content_generation.workflow</code> — <code>src/curriculum/content_generation/workflow.py</code></li>
+<li><code>curriculum.core.__init__</code> — <code>src/curriculum/core/__init__.py</code></li>
+<li><code>curriculum.core.analytics</code> — <code>src/curriculum/core/analytics.py</code></li>
+<li><code>curriculum.core.assessment</code> — <code>src/curriculum/core/assessment.py</code></li>
+<li><code>curriculum.core.base</code> — <code>src/curriculum/core/base.py</code></li>
+<li><code>curriculum.core.content</code> — <code>src/curriculum/core/content.py</code></li>
+<li><code>curriculum.core.metadata</code> — <code>src/curriculum/core/metadata.py</code></li>
+<li><code>curriculum.core.user</code> — <code>src/curriculum/core/user.py</code></li>
+<li><code>curriculum.db.__init__</code> — <code>src/curriculum/db/__init__.py</code></li>
+<li><code>curriculum.db.base</code> — <code>src/curriculum/db/base.py</code></li>
+<li><code>curriculum.db.mongodb</code> — <code>src/curriculum/db/mongodb.py</code></li>
+<li><code>curriculum.db.postgresql</code> — <code>src/curriculum/db/postgresql.py</code></li>
+<li><code>curriculum.documentation.__init__</code> — <code>src/curriculum/documentation/__init__.py</code></li>
+<li><code>curriculum.documentation.generator</code> — <code>src/curriculum/documentation/generator.py</code></li>
+<li><code>curriculum.integration.__init__</code> — <code>src/curriculum/integration/__init__.py</code></li>
+<li><code>curriculum.integration.distribution</code> — <code>src/curriculum/integration/distribution.py</code></li>
+<li><code>curriculum.integration.export</code> — <code>src/curriculum/integration/export.py</code></li>
+<li><code>curriculum.integration.gamification</code> — <code>src/curriculum/integration/gamification.py</code></li>
+<li><code>curriculum.integration.integration</code> — <code>src/curriculum/integration/integration.py</code></li>
+<li><code>curriculum.learning.__init__</code> — <code>src/curriculum/learning/__init__.py</code></li>
+<li><code>curriculum.learning.analytics</code> — <code>src/curriculum/learning/analytics.py</code></li>
+<li><code>curriculum.learning.assessment</code> — <code>src/curriculum/learning/assessment.py</code></li>
+<li><code>curriculum.learning.progress</code> — <code>src/curriculum/learning/progress.py</code></li>
+<li><code>curriculum.learning.study_tools</code> — <code>src/curriculum/learning/study_tools.py</code></li>
+<li><code>curriculum.mobile.__init__</code> — <code>src/curriculum/mobile/__init__.py</code></li>
+<li><code>curriculum.mobile.mobile</code> — <code>src/curriculum/mobile/mobile.py</code></li>
+<li><code>curriculum.mobile.offline</code> — <code>src/curriculum/mobile/offline.py</code></li>
+<li><code>curriculum.orchestration</code> — <code>src/curriculum/orchestration.py</code></li>
+<li><code>curriculum.routes.__init__</code> — <code>src/curriculum/routes/__init__.py</code></li>
+<li><code>curriculum.routes.analytics</code> — <code>src/curriculum/routes/analytics.py</code></li>
+<li><code>curriculum.routes.assessments</code> — <code>src/curriculum/routes/assessments.py</code></li>
+<li><code>curriculum.routes.content</code> — <code>src/curriculum/routes/content.py</code></li>
+<li><code>curriculum.routes.dependencies</code> — <code>src/curriculum/routes/dependencies.py</code></li>
+<li><code>curriculum.routes.main</code> — <code>src/curriculum/routes/main.py</code></li>
+<li><code>curriculum.routes.users</code> — <code>src/curriculum/routes/users.py</code></li>
+<li><code>curriculum.search.__init__</code> — <code>src/curriculum/search/__init__.py</code></li>
+<li><code>curriculum.search.search</code> — <code>src/curriculum/search/search.py</code></li>
+<li><code>curriculum.search.visualization</code> — <code>src/curriculum/search/visualization.py</code></li>
+<li><code>curriculum.search.website</code> — <code>src/curriculum/search/website.py</code></li>
+<li><code>curriculum.teachers.__init__</code> — <code>src/curriculum/teachers/__init__.py</code></li>
+<li><code>curriculum.teachers.course_management</code> — <code>src/curriculum/teachers/course_management.py</code></li>
+<li><code>curriculum.teachers.student_management</code> — <code>src/curriculum/teachers/student_management.py</code></li>
+<li><code>curriculum.teachers.teacher</code> — <code>src/curriculum/teachers/teacher.py</code></li>
+<li><code>curriculum.tools.__init__</code> — <code>src/curriculum/tools/__init__.py</code></li>
+<li><code>curriculum.tools.file_handling</code> — <code>src/curriculum/tools/file_handling.py</code></li>
+<li><code>curriculum.tools.formatters</code> — <code>src/curriculum/tools/formatters.py</code></li>
+<li><code>curriculum.tools.logging_config</code> — <code>src/curriculum/tools/logging_config.py</code></li>
+<li><code>curriculum.tools.security</code> — <code>src/curriculum/tools/security.py</code></li>
+<li><code>curriculum.tools.validators</code> — <code>src/curriculum/tools/validators.py</code></li>
+<li><code>curriculum.users.__init__</code> — <code>src/curriculum/users/__init__.py</code></li>
+<li><code>curriculum.users.user</code> — <code>src/curriculum/users/user.py</code></li>
+</ul>
+<h2 id="curriculum__init__"><code>curriculum.__init__</code></h2>
+<p>Source: <code>src/curriculum/__init__.py</code></p>
+<p>Curriculum Repository System public compatibility exports.</p>
+<h2 id="curriculumaccessibility__init__"><code>curriculum.accessibility.__init__</code></h2>
+<p>Source: <code>src/curriculum/accessibility/__init__.py</code></p>
+<p>Accessibility services for inclusive learning.</p>
+<h2 id="curriculumaccessibilityaccessibility"><code>curriculum.accessibility.accessibility</code></h2>
+<p>Source: <code>src/curriculum/accessibility/accessibility.py</code></p>
+<p>Accessibility service for inclusive learning experiences.</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Summary</th>
+<th>Public methods</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AccessibilityService</code></td>
+<td>Service for accessibility features and compliance.</td>
+<td><code>analyze_content_accessibility</code>, <code>audit_course_accessibility</code>, <code>create_accessibility_profile</code>, <code>create_accessibility_report</code>, <code>create_accessible_version</code>, <code>create_braille_version</code>, <code>create_sign_language_video</code>, <code>generate_alt_text</code>, <code>generate_screen_reader_content</code>, <code>get_accessibility_guidelines</code>, <code>get_accessibility_tools</code>, <code>get_supported_languages</code>, <code>translate_for_accessibility</code>, <code>validate_keyboard_navigation</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="curriculumai__init__"><code>curriculum.ai.__init__</code></h2>
+<p>Source: <code>src/curriculum/ai/__init__.py</code></p>
+<p>AI-powered features and content creation services.</p>
+<h2 id="curriculumaiai_features"><code>curriculum.ai.ai_features</code></h2>
+<p>Source: <code>src/curriculum/ai/ai_features.py</code></p>
+<p>AI-powered features service for intelligent tutoring and recommendations.</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Summary</th>
+<th>Public methods</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AIFeaturesService</code></td>
+<td>Service for AI-powered educational features.</td>
+<td><code>analyze_content_difficulty</code>, <code>assess_learning_style</code>, <code>automate_grading</code>, <code>create_intelligent_tutor_session</code>, <code>generate_adaptive_content</code>, <code>generate_content_recommendations</code>, <code>get_ai_insights</code>, <code>predict_user_performance</code>, <code>provide_intelligent_feedback</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="curriculumaicontent_creation"><code>curriculum.ai.content_creation</code></h2>
+<p>Source: <code>src/curriculum/ai/content_creation.py</code></p>
+<p>Content creation tools and templates service.</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Summary</th>
+<th>Public methods</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ContentCreationService</code></td>
+<td>Service for content creation tools and templates.</td>
+<td><code>create_ai_assistant</code>, <code>create_content_collaboration_space</code>, <code>create_content_from_template</code>, <code>create_content_generator</code>, <code>create_content_library</code>, <code>create_content_validator</code>, <code>create_custom_template</code>, <code>generate_content_outline</code>, <code>generate_content_with_ai</code>, <code>generate_quiz_from_content</code>, <code>get_available_templates</code>, <code>get_content_creation_statistics</code>, <code>suggest_content_improvements</code>, <code>validate_content_structure</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="curriculumairesearch"><code>curriculum.ai.research</code></h2>
+<p>Source: <code>src/curriculum/ai/research.py</code></p>
+<p>Research tools service for citations and bibliography management.</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Summary</th>
+<th>Public methods</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ResearchToolsService</code></td>
+<td>Service for research tools and citation management.</td>
+<td><code>create_bibliography</code>, <code>create_citation</code>, <code>create_research_note</code>, <code>export_bibliography</code>, <code>extract_citations_from_text</code>, <code>format_citation</code>, <code>generate_bibliography_text</code>, <code>get_citation_styles</code>, <code>get_research_statistics</code>, <code>import_citations_from_bibtex</code>, <code>search_citations</code>, <code>validate_citation</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="curriculumcli"><code>curriculum.cli</code></h2>
+<p>Source: <code>src/curriculum/cli.py</code></p>
+<p>Command-line interface for Curriculum Repository System.</p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Signature</th>
+<th>Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>check</code></td>
+<td><code>check()</code></td>
+<td>Check system configuration.</td>
+</tr>
+<tr>
+<td><code>create_service</code></td>
+<td><code>create_service(name: str)</code></td>
+<td>Create a new service template.</td>
+</tr>
+<tr>
+<td><code>format</code></td>
+<td><code>format()</code></td>
+<td>Format code with Black and isort.</td>
+</tr>
+<tr>
+<td><code>lint</code></td>
+<td><code>lint()</code></td>
+<td>Run code quality checks.</td>
+</tr>
+<tr>
+<td><code>main</code></td>
+<td><code>main()</code></td>
+<td>Curriculum Repository System CLI.</td>
+</tr>
+<tr>
+<td><code>serve</code></td>
+<td><code>serve(host: str, port: int, reload: bool)</code></td>
+<td>Start the development server.</td>
+</tr>
+<tr>
+<td><code>test</code></td>
+<td><code>test(coverage: bool, verbose: bool)</code></td>
+<td>Run the test suite.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="curriculumcommunication__init__"><code>curriculum.communication.__init__</code></h2>
+<p>Source: <code>src/curriculum/communication/__init__.py</code></p>
+<p>Communication and collaboration services.</p>
+<h2 id="curriculumcommunicationcollaboration"><code>curriculum.communication.collaboration</code></h2>
+<p>Source: <code>src/curriculum/communication/collaboration.py</code></p>
+<p>Collaboration service for group projects and peer review.</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Summary</th>
+<th>Public methods</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CollaborationService</code></td>
+<td>Service for collaborative features.</td>
+<td><code>add_collaborator</code>, <code>assign_group_roles</code>, <code>create_collaboration_task</code>, <code>create_group_project</code>, <code>create_peer_review_assignment</code>, <code>create_shared_document</code>, <code>create_study_group</code>, <code>create_workspace</code>, <code>get_collaboration_activity</code>, <code>get_collaboration_statistics</code>, <code>get_group_projects</code>, <code>get_user_groups</code>, <code>join_group</code>, <code>submit_for_review</code>, <code>submit_review</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="curriculumcommunicationcommunication"><code>curriculum.communication.communication</code></h2>
+<p>Source: <code>src/curriculum/communication/communication.py</code></p>
+<p>Communication service for forums, messaging, and announcements.</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Summary</th>
+<th>Public methods</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CommunicationService</code></td>
+<td>Service for communication features.</td>
+<td><code>create_announcement</code>, <code>create_forum</code>, <code>create_notification</code>, <code>create_post</code>, <code>create_reply</code>, <code>create_study_group</code>, <code>get_communication_statistics</code>, <code>get_course_announcements</code>, <code>get_forum_posts</code>, <code>get_user_conversations</code>, <code>get_user_messages</code>, <code>get_user_notifications</code>, <code>lock_post</code>, <code>mark_message_read</code>, <code>moderate_content</code>, <code>pin_post</code>, <code>send_message</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="curriculumconfig"><code>curriculum.config</code></h2>
+<p>Source: <code>src/curriculum/config.py</code></p>
+<p>Configuration management for the Curriculum Repository System.</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Summary</th>
+<th>Public methods</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Settings</code></td>
+<td>Application settings loaded from environment variables.</td>
+<td><code>allowed_extensions_list</code>, <code>is_development</code>, <code>is_production</code>, <code>validate_secret_key</code></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Signature</th>
+<th>Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>get_settings</code></td>
+<td><code>get_settings()</code></td>
+<td>Get cached settings instance.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="curriculumcontent__init__"><code>curriculum.content.__init__</code></h2>
+<p>Source: <code>src/curriculum/content/__init__.py</code></p>
+<p>Content management services for the Curriculum Repository System.</p>
+<h2 id="curriculumcontentcontent"><code>curriculum.content.content</code></h2>
+<p>Source: <code>src/curriculum/content/content.py</code></p>
+<p>Content management service.</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Summary</th>
+<th>Public methods</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ContentService</code></td>
+<td>Service for managing educational content.</td>
+<td><code>add_tag</code>, <code>create_content</code>, <code>delete_content</code>, <code>get_children</code>, <code>get_content</code>, <code>get_content_count</code>, <code>increment_downloads</code>, <code>increment_views</code>, <code>list_content</code>, <code>publish_content</code>, <code>remove_tag</code>, <code>search_content</code>, <code>transition_status</code>, <code>update_content</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="curriculumcontentmetadata"><code>curriculum.content.metadata</code></h2>
+<p>Source: <code>src/curriculum/content/metadata.py</code></p>
+<p>Metadata management service.</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Summary</th>
+<th>Public methods</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MetadataService</code></td>
+<td>Service for managing content metadata.</td>
+<td><code>add_custom_field</code>, <code>add_lrmi_metadata</code>, <code>create_metadata</code>, <code>create_or_get_tag</code>, <code>create_taxonomy</code>, <code>get_all_tags</code>, <code>get_metadata</code>, <code>get_metadata_by_content</code>, <code>get_popular_tags</code>, <code>get_tag</code>, <code>get_tag_by_name</code>, <code>get_taxonomy</code>, <code>get_taxonomy_children</code>, <code>increment_tag_usage</code>, <code>update_dublin_core</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="curriculumcontentrendering"><code>curriculum.content.rendering</code></h2>
+<p>Source: <code>src/curriculum/content/rendering.py</code></p>
+<p>Content rendering and compilation service.</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Summary</th>
+<th>Public methods</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>RenderingService</code></td>
+<td>Service for rendering content in multiple formats.</td>
+<td><code>calculate_content_hash</code>, <code>generate_scorm_package</code>, <code>optimize_content</code>, <code>render_content</code>, <code>validate_content</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="curriculumcontentversion_control"><code>curriculum.content.version_control</code></h2>
+<p>Source: <code>src/curriculum/content/version_control.py</code></p>
+<p>Version control service for content.</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Summary</th>
+<th>Public methods</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>VersionControlService</code></td>
+<td>Service for managing content versions.</td>
+<td><code>compare_versions</code>, <code>create_version</code>, <code>delete_version</code>, <code>get_content_versions</code>, <code>get_latest_version</code>, <code>get_version</code>, <code>get_version_count</code>, <code>increment_version</code>, <code>restore_version</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="curriculumcontent_generation__init__"><code>curriculum.content_generation.__init__</code></h2>
+<p>Source: <code>src/curriculum/content_generation/__init__.py</code></p>
+<p>Content generation module for automated content creation.</p>
+<h2 id="curriculumcontent_generationgenerator"><code>curriculum.content_generation.generator</code></h2>
+<p>Source: <code>src/curriculum/content_generation/generator.py</code></p>
+<p>Content generator service for automated content creation.</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Summary</th>
+<th>Public methods</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ContentGeneratorService</code></td>
+<td>Service for automated content generation.</td>
+<td><code>analyze_content_patterns</code>, <code>create_content_from_generation</code>, <code>create_content_series</code>, <code>customize_generation_template</code>, <code>export_generation_template</code>, <code>generate_content</code>, <code>generate_content_variations</code>, <code>generate_next_in_series</code>, <code>get_generation_statistics</code>, <code>get_generation_templates</code>, <code>improve_content_quality</code>, <code>validate_generated_content</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="curriculumcontent_generationquality"><code>curriculum.content_generation.quality</code></h2>
+<p>Source: <code>src/curriculum/content_generation/quality.py</code></p>
+<p>Content quality assessment and improvement service.</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Summary</th>
+<th>Public methods</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ContentQualityService</code></td>
+<td>Service for assessing and improving content quality.</td>
+<td><code>assess_content_quality</code>, <code>benchmark_content_quality</code>, <code>create_quality_checklist</code>, <code>create_quality_report</code>, <code>get_quality_analytics</code>, <code>get_quality_trends</code>, <code>suggest_quality_improvements</code>, <code>validate_against_checklist</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="curriculumcontent_generationworkflow"><code>curriculum.content_generation.workflow</code></h2>
+<p>Source: <code>src/curriculum/content_generation/workflow.py</code></p>
+<p>Content workflow service for managing content creation processes.</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Summary</th>
+<th>Public methods</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ContentWorkflowService</code></td>
+<td>Service for managing content creation workflows.</td>
+<td><code>assign_workflow_step</code>, <code>complete_workflow_step</code>, <code>create_approval_workflow</code>, <code>create_collaborative_workflow</code>, <code>create_content_workflow</code>, <code>create_revision_request</code>, <code>create_workflow_template</code>, <code>generate_workflow_report</code>, <code>get_pending_approvals</code>, <code>get_workflow_analytics</code>, <code>get_workflow_status</code>, <code>get_workflow_templates</code>, <code>get_workflow_timeline</code>, <code>submit_content_for_review</code>, <code>submit_for_approval</code>, <code>submit_review</code>, <code>track_workflow_metrics</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="curriculumcore__init__"><code>curriculum.core.__init__</code></h2>
+<p>Source: <code>src/curriculum/core/__init__.py</code></p>
+<p>Core models and base classes for the Curriculum Repository System.</p>
+<h2 id="curriculumcoreanalytics"><code>curriculum.core.analytics</code></h2>
+<p>Source: <code>src/curriculum/core/analytics.py</code></p>
+<p>Analytics models for learning event tracking.</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Summary</th>
+<th>Public methods</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ActivityVerb</code></td>
+<td>xAPI activity verbs.</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>AnalyticsReport</code></td>
+<td>Analytics report for users or content.</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>ContentAnalytics</code></td>
+<td>Analytics data for content items.</td>
+<td><code>average_time_spent</code></td>
+</tr>
+<tr>
+<td><code>DeviceType</code></td>
+<td>Device types for analytics.</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>EventType</code></td>
+<td>Learning event types.</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>LearningEvent</code></td>
+<td>xAPI-compliant learning event.</td>
+<td><code>timestamp</code></td>
+</tr>
+<tr>
+<td><code>SessionAnalytics</code></td>
+<td>Analytics for user sessions.</td>
+<td><code>end_session</code>, <code>ended_at</code></td>
+</tr>
+<tr>
+<td><code>UserAnalytics</code></td>
+<td>Analytics data for users.</td>
+<td><code>update_timestamp</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="curriculumcoreassessment"><code>curriculum.core.assessment</code></h2>
+<p>Source: <code>src/curriculum/core/assessment.py</code></p>
+<p>Assessment models for quizzes and evaluations.</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Summary</th>
+<th>Public methods</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Assessment</code></td>
+<td>Assessment (quiz, exam, etc.) entity.</td>
+<td><code>is_available_now</code></td>
+</tr>
+<tr>
+<td><code>DifficultyLevel</code></td>
+<td>Difficulty levels for questions.</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>GradingStatus</code></td>
+<td>Status of assessment grading.</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>Question</code></td>
+<td>Assessment question entity.</td>
+<td><code>calculate_score</code></td>
+</tr>
+<tr>
+<td><code>QuestionType</code></td>
+<td>Types of assessment questions.</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>Submission</code></td>
+<td>Student submission for an assessment.</td>
+<td><code>calculate_percentage</code>, <code>check_passed</code>, <code>grade_submission</code>, <code>status</code>, <code>submit</code></td>
+</tr>
+<tr>
+<td><code>SubmissionResult</code></td>
+<td>Detailed result for a submission.</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h2 id="curriculumcorebase"><code>curriculum.core.base</code></h2>
+<p>Source: <code>src/curriculum/core/base.py</code></p>
+<p>Base models and mixins for the Curriculum Repository System.</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Summary</th>
+<th>Public methods</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BaseEntity</code></td>
+<td>Base entity with common fields.</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>PagedResponse</code></td>
+<td>Paged response wrapper.</td>
+<td><code>create</code></td>
+</tr>
+<tr>
+<td><code>SoftDeleteMixin</code></td>
+<td>Mixin for soft delete functionality.</td>
+<td><code>restore</code>, <code>soft_delete</code></td>
+</tr>
+<tr>
+<td><code>TimestampMixin</code></td>
+<td>Mixin for timestamp fields.</td>
+<td><code>update_timestamp</code></td>
+</tr>
+<tr>
+<td><code>UUIDMixin</code></td>
+<td>Mixin for UUID primary key.</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h2 id="curriculumcorecontent"><code>curriculum.core.content</code></h2>
+<p>Source: <code>src/curriculum/core/content.py</code></p>
+<p>Content models for educational materials.</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Summary</th>
+<th>Public methods</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Content</code></td>
+<td>Educational content entity.</td>
+<td><code>can_transition_to</code>, <code>increment_downloads</code>, <code>increment_views</code>, <code>transition_to</code></td>
+</tr>
+<tr>
+<td><code>ContentFormat</code></td>
+<td>Supported content formats.</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>ContentRelation</code></td>
+<td>Relationship between content items.</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>ContentStatus</code></td>
+<td>Content lifecycle status.</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>ContentType</code></td>
+<td>Type of educational content.</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>ContentVersion</code></td>
+<td>Version snapshot of content.</td>
+<td><code>create_from_content</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="curriculumcoremetadata"><code>curriculum.core.metadata</code></h2>
+<p>Source: <code>src/curriculum/core/metadata.py</code></p>
+<p>Metadata models following Dublin Core and LRMI standards.</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Summary</th>
+<th>Public methods</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DublinCore</code></td>
+<td>Dublin Core 15-element metadata schema.</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>EducationalUse</code></td>
+<td>LRMI educational use types.</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>InteractivityType</code></td>
+<td>LRMI interactivity types.</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>LRMIMetadata</code></td>
+<td>Learning Resource Metadata Initiative (LRMI) extensions.</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>LearningResourceType</code></td>
+<td>LRMI learning resource types.</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>Metadata</code></td>
+<td>Comprehensive metadata combining Dublin Core and LRMI.</td>
+<td><code>create_minimal</code></td>
+</tr>
+<tr>
+<td><code>ResourceType</code></td>
+<td>Dublin Core resource types.</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>Tag</code></td>
+<td>Content tag.</td>
+<td><code>decrement_usage</code>, <code>increment_usage</code></td>
+</tr>
+<tr>
+<td><code>Taxonomy</code></td>
+<td>Custom taxonomy for content classification.</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h2 id="curriculumcoreuser"><code>curriculum.core.user</code></h2>
+<p>Source: <code>src/curriculum/core/user.py</code></p>
+<p>User and authentication models.</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Summary</th>
+<th>Public methods</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>User</code></td>
+<td>User entity.</td>
+<td><code>add_role</code>, <code>get_permissions</code>, <code>has_permission</code>, <code>has_role</code>, <code>record_login</code>, <code>remove_role</code>, <code>update_activity</code></td>
+</tr>
+<tr>
+<td><code>UserGroup</code></td>
+<td>User group for access control.</td>
+<td><code>add_member</code>, <code>has_member</code>, <code>remove_member</code></td>
+</tr>
+<tr>
+<td><code>UserPermission</code></td>
+<td>System permissions.</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>UserRole</code></td>
+<td>User roles in the system.</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h2 id="curriculumdb__init__"><code>curriculum.db.__init__</code></h2>
+<p>Source: <code>src/curriculum/db/__init__.py</code></p>
+<p>Database integration layer.</p>
+<h2 id="curriculumdbbase"><code>curriculum.db.base</code></h2>
+<p>Source: <code>src/curriculum/db/base.py</code></p>
+<p>Database base classes and interfaces.</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Summary</th>
+<th>Public methods</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DatabaseInterface</code></td>
+<td>Abstract base class for database operations.</td>
+<td><code>connect</code>, <code>count</code>, <code>create</code>, <code>delete</code>, <code>disconnect</code>, <code>get</code>, <code>list</code>, <code>update</code></td>
+</tr>
+<tr>
+<td><code>DatabaseManager</code></td>
+<td>Database manager for handling multiple database connections.</td>
+<td><code>get_database</code>, <code>initialize_all</code>, <code>register_database</code>, <code>shutdown_all</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="curriculumdbmongodb"><code>curriculum.db.mongodb</code></h2>
+<p>Source: <code>src/curriculum/db/mongodb.py</code></p>
+<p>MongoDB database adapter.</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Summary</th>
+<th>Public methods</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MongoDBAdapter</code></td>
+<td>MongoDB database adapter.</td>
+<td><code>connect</code>, <code>count</code>, <code>create</code>, <code>delete</code>, <code>disconnect</code>, <code>get</code>, <code>list</code>, <code>update</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="curriculumdbpostgresql"><code>curriculum.db.postgresql</code></h2>
+<p>Source: <code>src/curriculum/db/postgresql.py</code></p>
+<p>PostgreSQL database adapter using SQLAlchemy.</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Summary</th>
+<th>Public methods</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Base</code></td>
+<td>SQLAlchemy base class.</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>ContentModel</code></td>
+<td>Content table model.</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>PostgreSQLAdapter</code></td>
+<td>PostgreSQL database adapter.</td>
+<td><code>connect</code>, <code>count</code>, <code>create</code>, <code>delete</code>, <code>disconnect</code>, <code>get</code>, <code>list</code>, <code>update</code></td>
+</tr>
+<tr>
+<td><code>UserModel</code></td>
+<td>User table model.</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h2 id="curriculumdocumentation__init__"><code>curriculum.documentation.__init__</code></h2>
+<p>Source: <code>src/curriculum/documentation/__init__.py</code></p>
+<p>Documentation generation services.</p>
+<h2 id="curriculumdocumentationgenerator"><code>curriculum.documentation.generator</code></h2>
+<p>Source: <code>src/curriculum/documentation/generator.py</code></p>
+<p>Documentation generator service with LLM-powered multi-level summarization.</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Summary</th>
+<th>Public methods</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DocumentationGeneratorService</code></td>
+<td>Service for automated documentation generation with LLM summarization.</td>
+<td><code>answer_question_about_codebase</code>, <code>export_documentation</code>, <code>export_llm_analyses_to_markdown</code>, <code>generate_documentation</code>, <code>generate_search_index</code>, <code>get_documentation_stats</code>, <code>get_performance_metrics</code>, <code>search_documentation</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="curriculumintegration__init__"><code>curriculum.integration.__init__</code></h2>
+<p>Source: <code>src/curriculum/integration/__init__.py</code></p>
+<p>Integration services for external systems.</p>
+<h2 id="curriculumintegrationdistribution"><code>curriculum.integration.distribution</code></h2>
+<p>Source: <code>src/curriculum/integration/distribution.py</code></p>
+<p>Content distribution and delivery service.</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Summary</th>
+<th>Public methods</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DistributionService</code></td>
+<td>Service for content distribution and delivery.</td>
+<td><code>batch_distribute</code>, <code>calculate_content_hash</code>, <code>distribute_content</code>, <code>generate_cache_key</code>, <code>generate_presigned_url</code>, <code>get_content_metrics</code>, <code>get_distribution_status</code>, <code>invalidate_cache</code>, <code>optimize_for_delivery</code>, <code>warm_cache</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="curriculumintegrationexport"><code>curriculum.integration.export</code></h2>
+<p>Source: <code>src/curriculum/integration/export.py</code></p>
+<p>Export service for generating various output formats.</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Summary</th>
+<th>Public methods</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ExportService</code></td>
+<td>Service for exporting content in various formats.</td>
+<td><code>batch_export</code>, <code>estimate_export_size</code>, <code>export_analytics_report</code>, <code>export_assessment_results</code>, <code>export_content</code>, <code>export_course</code>, <code>export_user_progress</code>, <code>generate_certificate</code>, <code>get_supported_formats</code>, <code>validate_export_options</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="curriculumintegrationgamification"><code>curriculum.integration.gamification</code></h2>
+<p>Source: <code>src/curriculum/integration/gamification.py</code></p>
+<p>Gamification service for points, badges, and leaderboards.</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Summary</th>
+<th>Public methods</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GamificationService</code></td>
+<td>Service for gamification features.</td>
+<td><code>award_points</code>, <code>calculate_level_progress</code>, <code>check_milestone_achievement</code>, <code>create_achievement</code>, <code>create_challenge</code>, <code>create_custom_badge</code>, <code>create_level_system</code>, <code>create_progress_milestone</code>, <code>create_reward_system</code>, <code>get_available_rewards</code>, <code>get_gamification_statistics</code>, <code>get_leaderboard</code>, <code>get_user_achievements</code>, <code>get_user_badges</code>, <code>join_challenge</code>, <code>redeem_reward</code>, <code>track_gamification_engagement</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="curriculumintegrationintegration"><code>curriculum.integration.integration</code></h2>
+<p>Source: <code>src/curriculum/integration/integration.py</code></p>
+<p>Integration service for LMS and external tools.</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Summary</th>
+<th>Public methods</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>IntegrationService</code></td>
+<td>Service for integrating with external systems.</td>
+<td><code>connect_lms</code>, <code>create_api_integration</code>, <code>create_content_embed</code>, <code>create_lti_launch</code>, <code>create_sso_integration</code>, <code>create_webhook_integration</code>, <code>get_external_tools</code>, <code>get_integration_health</code>, <code>get_supported_integrations</code>, <code>get_supported_lms_types</code>, <code>import_content_from_lms</code>, <code>monitor_integration_activity</code>, <code>register_external_tool</code>, <code>sync_content_to_lms</code>, <code>sync_grades_to_lms</code>, <code>validate_lti_launch</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="curriculumlearning__init__"><code>curriculum.learning.__init__</code></h2>
+<p>Source: <code>src/curriculum/learning/__init__.py</code></p>
+<p>Learning-related services for the Curriculum Repository System.</p>
+<h2 id="curriculumlearninganalytics"><code>curriculum.learning.analytics</code></h2>
+<p>Source: <code>src/curriculum/learning/analytics.py</code></p>
+<p>Analytics and tracking service.</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Summary</th>
+<th>Public methods</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AnalyticsService</code></td>
+<td>Service for learning analytics and tracking.</td>
+<td><code>analyze_learning_patterns</code>, <code>end_session</code>, <code>generate_content_report</code>, <code>generate_user_report</code>, <code>get_content_analytics</code>, <code>get_events_by_content</code>, <code>get_events_by_user</code>, <code>get_user_analytics</code>, <code>get_user_events</code>, <code>send_to_external_analytics</code>, <code>start_session</code>, <code>track_assessment_completion</code>, <code>track_content_view</code>, <code>track_event</code>, <code>track_user_activity</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="curriculumlearningassessment"><code>curriculum.learning.assessment</code></h2>
+<p>Source: <code>src/curriculum/learning/assessment.py</code></p>
+<p>Assessment and evaluation service.</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Summary</th>
+<th>Public methods</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AssessmentService</code></td>
+<td>Service for managing assessments and evaluations.</td>
+<td><code>add_question_to_assessment</code>, <code>create_assessment</code>, <code>create_question</code>, <code>get_assessment</code>, <code>get_assessment_questions</code>, <code>get_assessment_statistics</code>, <code>get_question</code>, <code>get_submission</code>, <code>get_user_submissions</code>, <code>grade_submission</code>, <code>remove_question_from_assessment</code>, <code>start_submission</code>, <code>submit_answer</code>, <code>submit_assessment</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="curriculumlearningprogress"><code>curriculum.learning.progress</code></h2>
+<p>Source: <code>src/curriculum/learning/progress.py</code></p>
+<p>Progress tracking and learning paths service.</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Summary</th>
+<th>Public methods</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ProgressService</code></td>
+<td>Service for progress tracking and learning paths.</td>
+<td><code>calculate_learning_path</code>, <code>check_milestone_achievement</code>, <code>create_adaptive_assessment_path</code>, <code>create_learning_goal</code>, <code>create_learning_path</code>, <code>create_milestone</code>, <code>create_progress_visualization</code>, <code>create_remediation_plan</code>, <code>create_study_schedule</code>, <code>generate_progress_insights</code>, <code>generate_progress_report</code>, <code>get_adaptive_learning_path</code>, <code>get_content_progress</code>, <code>get_learning_analytics</code>, <code>get_progress_comparison</code>, <code>get_study_efficiency_metrics</code>, <code>get_user_course_progress</code>, <code>get_user_progress_summary</code>, <code>identify_learning_gaps</code>, <code>predict_completion_date</code>, <code>track_content_progress</code>, <code>track_goal_progress</code>, <code>track_study_sessions</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="curriculumlearningstudy_tools"><code>curriculum.learning.study_tools</code></h2>
+<p>Source: <code>src/curriculum/learning/study_tools.py</code></p>
+<p>Study tools service for note-taking, flashcards, and practice.</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Summary</th>
+<th>Public methods</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>StudyToolsService</code></td>
+<td>Service for study tools and learning aids.</td>
+<td><code>analyze_study_effectiveness</code>, <code>create_bookmark</code>, <code>create_flashcard_deck</code>, <code>create_note</code>, <code>create_study_plan</code>, <code>export_study_data</code>, <code>generate_flashcards</code>, <code>generate_practice_exercises</code>, <code>generate_practice_quiz</code>, <code>get_flashcard_deck</code>, <code>get_study_statistics</code>, <code>get_user_bookmarks</code>, <code>get_user_notes</code>, <code>study_flashcards</code>, <code>submit_practice_quiz</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="curriculummobile__init__"><code>curriculum.mobile.__init__</code></h2>
+<p>Source: <code>src/curriculum/mobile/__init__.py</code></p>
+<p>Mobile and offline learning services.</p>
+<h2 id="curriculummobilemobile"><code>curriculum.mobile.mobile</code></h2>
+<p>Source: <code>src/curriculum/mobile/mobile.py</code></p>
+<p>Mobile support and responsive design service.</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Summary</th>
+<th>Public methods</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MobileService</code></td>
+<td>Service for mobile optimization and responsive features.</td>
+<td><code>create_mobile_config</code>, <code>create_mobile_dashboard</code>, <code>create_mobile_learning_path</code>, <code>create_mobile_quiz</code>, <code>create_offline_package</code>, <code>generate_mobile_app_manifest</code>, <code>generate_mobile_notifications</code>, <code>get_mobile_analytics</code>, <code>get_mobile_features</code>, <code>optimize_content_for_mobile</code>, <code>validate_mobile_compatibility</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="curriculummobileoffline"><code>curriculum.mobile.offline</code></h2>
+<p>Source: <code>src/curriculum/mobile/offline.py</code></p>
+<p>Offline support service for downloadable content.</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Summary</th>
+<th>Public methods</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>OfflineService</code></td>
+<td>Service for offline content and sync capabilities.</td>
+<td><code>cache_content_for_offline</code>, <code>create_offline_backup</code>, <code>create_offline_notification</code>, <code>create_offline_package</code>, <code>create_offline_study_plan</code>, <code>estimate_offline_storage</code>, <code>generate_offline_manifest</code>, <code>get_offline_capabilities</code>, <code>get_offline_content_list</code>, <code>get_offline_package</code>, <code>get_offline_usage_statistics</code>, <code>restore_from_backup</code>, <code>start_sync_session</code>, <code>sync_progress_offline</code>, <code>validate_offline_package</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="curriculumorchestration"><code>curriculum.orchestration</code></h2>
+<p>Source: <code>src/curriculum/orchestration.py</code></p>
+<p>Thin orchestration layer for coordinating all services.</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Summary</th>
+<th>Public methods</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CurriculumOrchestrator</code></td>
+<td>Thin orchestration layer that coordinates all services.</td>
+<td><code>award_gamification_points</code>, <code>create_accessible_learning_experience</code>, <code>create_collaborative_learning_environment</code>, <code>create_complete_learning_experience</code>, <code>create_content_with_ai_assistance</code>, <code>create_course_website</code>, <code>create_course_with_assessments</code>, <code>create_research_workflow</code>, <code>export_complete_course_package</code>, <code>generate_comprehensive_analytics</code>, <code>setup_lms_integration</code>, <code>setup_mobile_learning_environment</code>, <code>setup_search_and_discovery</code>, <code>system_health_check</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="curriculumroutes__init__"><code>curriculum.routes.__init__</code></h2>
+<p>Source: <code>src/curriculum/routes/__init__.py</code></p>
+<p>API route modules.</p>
+<h2 id="curriculumroutesanalytics"><code>curriculum.routes.analytics</code></h2>
+<p>Source: <code>src/curriculum/routes/analytics.py</code></p>
+<p>Analytics API routes.</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Summary</th>
+<th>Public methods</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ContentReportResponse</code></td>
+<td>Response model for content analytics report.</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>EventResponse</code></td>
+<td>Response model for learning events.</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>TrackEventRequest</code></td>
+<td>Request model for tracking events.</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>UserReportResponse</code></td>
+<td>Response model for user analytics report.</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Signature</th>
+<th>Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>export_analytics_report</code></td>
+<td><code>async export_analytics_report(report_type: str=Query(..., description='Type of report'), format: str=Query('json', description='Export format'), start_date: Optional[datetime]=Query(None, description='Start date'), end_date: Optional[datetime]=Query(None, description='End date'), current_user: User=Depends(get_current_user))</code></td>
+<td>Export analytics report.</td>
+</tr>
+<tr>
+<td><code>get_content_events</code></td>
+<td><code>async get_content_events(content_id: UUID, event_type: Optional[EventType]=Query(None, description='Filter by event type'), limit: int=Query(100, ge=1, le=1000, description='Maximum number of events'), current_user: User=Depends(get_current_user))</code></td>
+<td>Get events for specific content.</td>
+</tr>
+<tr>
+<td><code>get_content_report</code></td>
+<td><code>async get_content_report(content_id: UUID, current_user: User=Depends(get_current_user))</code></td>
+<td>Get analytics report for content.</td>
+</tr>
+<tr>
+<td><code>get_dashboard_overview</code></td>
+<td><code>async get_dashboard_overview(current_user: User=Depends(get_current_user))</code></td>
+<td>Get dashboard overview statistics.</td>
+</tr>
+<tr>
+<td><code>get_user_events</code></td>
+<td><code>async get_user_events(user_id: UUID, event_type: Optional[EventType]=Query(None, description='Filter by event type'), limit: int=Query(100, ge=1, le=1000, description='Maximum number of events'), current_user: User=Depends(get_current_user))</code></td>
+<td>Get events for a specific user.</td>
+</tr>
+<tr>
+<td><code>get_user_report</code></td>
+<td><code>async get_user_report(user_id: UUID, current_user: User=Depends(get_current_user))</code></td>
+<td>Get analytics report for a user.</td>
+</tr>
+<tr>
+<td><code>track_assessment_completion</code></td>
+<td><code>async track_assessment_completion(assessment_id: UUID, score: float, passed: bool, duration: int, current_user: User=Depends(get_current_user))</code></td>
+<td>Track assessment completion event.</td>
+</tr>
+<tr>
+<td><code>track_content_view</code></td>
+<td><code>async track_content_view(content_id: UUID, duration: Optional[int]=None, current_user: User=Depends(get_current_user))</code></td>
+<td>Track content view event.</td>
+</tr>
+<tr>
+<td><code>track_event</code></td>
+<td><code>async track_event(request: TrackEventRequest, current_user: User=Depends(get_current_user))</code></td>
+<td>Track a learning event.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="curriculumroutesassessments"><code>curriculum.routes.assessments</code></h2>
+<p>Source: <code>src/curriculum/routes/assessments.py</code></p>
+<p>Assessment API routes.</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Summary</th>
+<th>Public methods</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AssessmentResponse</code></td>
+<td>Response model for assessment.</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>CreateAssessmentRequest</code></td>
+<td>Request model for creating assessment.</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>CreateQuestionRequest</code></td>
+<td>Request model for creating question.</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>QuestionResponse</code></td>
+<td>Response model for question.</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>SubmissionResponse</code></td>
+<td>Response model for submission.</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>SubmitAnswerRequest</code></td>
+<td>Request model for submitting answer.</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Signature</th>
+<th>Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>create_assessment</code></td>
+<td><code>async create_assessment(request: CreateAssessmentRequest, current_user: User=Depends(get_current_user))</code></td>
+<td>Create a new assessment.</td>
+</tr>
+<tr>
+<td><code>create_question</code></td>
+<td><code>async create_question(assessment_id: UUID, request: CreateQuestionRequest, current_user: User=Depends(get_current_user))</code></td>
+<td>Create a new question for assessment.</td>
+</tr>
+<tr>
+<td><code>get_assessment</code></td>
+<td><code>async get_assessment(assessment_id: UUID, current_user: User=Depends(get_current_user))</code></td>
+<td>Get assessment by ID.</td>
+</tr>
+<tr>
+<td><code>get_assessment_questions</code></td>
+<td><code>async get_assessment_questions(assessment_id: UUID, current_user: User=Depends(get_current_user))</code></td>
+<td>Get questions for assessment.</td>
+</tr>
+<tr>
+<td><code>get_assessment_statistics</code></td>
+<td><code>async get_assessment_statistics(assessment_id: UUID, current_user: User=Depends(get_current_user))</code></td>
+<td>Get assessment statistics.</td>
+</tr>
+<tr>
+<td><code>get_submission</code></td>
+<td><code>async get_submission(submission_id: UUID, current_user: User=Depends(get_current_user))</code></td>
+<td>Get submission details.</td>
+</tr>
+<tr>
+<td><code>get_user_submissions</code></td>
+<td><code>async get_user_submissions(user_id: UUID, assessment_id: Optional[UUID]=Query(None, description='Filter by assessment'), current_user: User=Depends(get_current_user))</code></td>
+<td>Get submissions for a user.</td>
+</tr>
+<tr>
+<td><code>list_assessments</code></td>
+<td><code>async list_assessments(content_id: Optional[UUID]=Query(None, description='Filter by content'), current_user: User=Depends(get_current_user))</code></td>
+<td>List assessments.</td>
+</tr>
+<tr>
+<td><code>start_submission</code></td>
+<td><code>async start_submission(assessment_id: UUID, current_user: User=Depends(get_current_user))</code></td>
+<td>Start a new submission.</td>
+</tr>
+<tr>
+<td><code>submit_answer</code></td>
+<td><code>async submit_answer(submission_id: UUID, request: SubmitAnswerRequest, current_user: User=Depends(get_current_user))</code></td>
+<td>Submit answer for a question.</td>
+</tr>
+<tr>
+<td><code>submit_assessment</code></td>
+<td><code>async submit_assessment(submission_id: UUID, current_user: User=Depends(get_current_user))</code></td>
+<td>Submit the complete assessment.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="curriculumroutescontent"><code>curriculum.routes.content</code></h2>
+<p>Source: <code>src/curriculum/routes/content.py</code></p>
+<p>Content API routes.</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Summary</th>
+<th>Public methods</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ContentResponse</code></td>
+<td>Response model for content.</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>CreateContentRequest</code></td>
+<td>Request model for creating content.</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>UpdateContentRequest</code></td>
+<td>Request model for updating content.</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Signature</th>
+<th>Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>change_content_status</code></td>
+<td><code>async change_content_status(content_id: UUID, new_status: ContentStatus, current_user: User=Depends(get_current_user))</code></td>
+<td>Change content status.</td>
+</tr>
+<tr>
+<td><code>create_content</code></td>
+<td><code>async create_content(request: CreateContentRequest, current_user: User=Depends(get_current_user))</code></td>
+<td>Create new content.</td>
+</tr>
+<tr>
+<td><code>delete_content</code></td>
+<td><code>async delete_content(content_id: UUID, current_user: User=Depends(get_current_user))</code></td>
+<td>Soft delete content.</td>
+</tr>
+<tr>
+<td><code>download_content</code></td>
+<td><code>async download_content(content_id: UUID, current_user: Optional[User]=Depends(get_optional_current_user))</code></td>
+<td>Download content (increment download count).</td>
+</tr>
+<tr>
+<td><code>get_content</code></td>
+<td><code>async get_content(content_id: UUID=Path(..., description='Content ID'), current_user: Optional[User]=Depends(get_optional_current_user))</code></td>
+<td>Get content by ID.</td>
+</tr>
+<tr>
+<td><code>get_content_children</code></td>
+<td><code>async get_content_children(content_id: UUID, current_user: Optional[User]=Depends(get_optional_current_user))</code></td>
+<td>Get child content items.</td>
+</tr>
+<tr>
+<td><code>get_content_versions</code></td>
+<td><code>async get_content_versions(content_id: UUID, current_user: Optional[User]=Depends(get_optional_current_user))</code></td>
+<td>Get all versions of content.</td>
+</tr>
+<tr>
+<td><code>list_content</code></td>
+<td><code>async list_content(page: int=Query(1, ge=1, description='Page number'), page_size: int=Query(20, ge=1, le=100, description='Items per page'), status: Optional[ContentStatus]=Query(None, description='Filter by status'), author_id: Optional[UUID]=Query(None, description='Filter by author'), search: Optional[str]=Query(None, description='Search query'), current_user: Optional[User]=Depends(get_optional_current_user))</code></td>
+<td>List content with pagination and filtering.</td>
+</tr>
+<tr>
+<td><code>publish_content</code></td>
+<td><code>async publish_content(content_id: UUID, current_user: User=Depends(get_current_user))</code></td>
+<td>Publish content.</td>
+</tr>
+<tr>
+<td><code>render_content</code></td>
+<td><code>async render_content(content_id: UUID, format: str=Query('html', description='Target format'), current_user: Optional[User]=Depends(get_optional_current_user))</code></td>
+<td>Render content in specified format.</td>
+</tr>
+<tr>
+<td><code>update_content</code></td>
+<td><code>async update_content(content_id: UUID, request: UpdateContentRequest, current_user: User=Depends(get_current_user))</code></td>
+<td>Update content.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="curriculumroutesdependencies"><code>curriculum.routes.dependencies</code></h2>
+<p>Source: <code>src/curriculum/routes/dependencies.py</code></p>
+<p>Shared dependencies for API routes.</p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Signature</th>
+<th>Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>get_current_user</code></td>
+<td><code>async get_current_user(token: str=Depends(oauth2_scheme))</code></td>
+<td>Get current user from JWT token.</td>
+</tr>
+<tr>
+<td><code>get_optional_current_user</code></td>
+<td><code>async get_optional_current_user(token: Optional[str]=Depends(optional_oauth2_scheme))</code></td>
+<td>Return the authenticated user when a valid bearer token is supplied.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="curriculumroutesmain"><code>curriculum.routes.main</code></h2>
+<p>Source: <code>src/curriculum/routes/main.py</code></p>
+<p>Main FastAPI application for Curriculum Repository System.</p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Signature</th>
+<th>Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>add_process_time_header</code></td>
+<td><code>async add_process_time_header(request: Request, call_next: RequestResponseEndpoint)</code></td>
+<td>Add processing time to response headers.</td>
+</tr>
+<tr>
+<td><code>global_exception_handler</code></td>
+<td><code>async global_exception_handler(request: Request, exc: Exception)</code></td>
+<td>Global exception handler.</td>
+</tr>
+<tr>
+<td><code>health_check</code></td>
+<td><code>async health_check()</code></td>
+<td>Health check endpoint.</td>
+</tr>
+<tr>
+<td><code>lifespan</code></td>
+<td><code>async lifespan(app: FastAPI)</code></td>
+<td>Application lifespan manager.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="curriculumroutesusers"><code>curriculum.routes.users</code></h2>
+<p>Source: <code>src/curriculum/routes/users.py</code></p>
+<p>User API routes.</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Summary</th>
+<th>Public methods</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ChangePasswordRequest</code></td>
+<td>Request model for changing a password.</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>CreateUserRequest</code></td>
+<td>Request model for creating user.</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>LoginRequest</code></td>
+<td>Request model for user login.</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>RefreshTokenRequest</code></td>
+<td>Request model for refreshing an access token.</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>TokenResponse</code></td>
+<td>Response model for authentication tokens.</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>UpdateUserRequest</code></td>
+<td>Request model for updating user.</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>UserResponse</code></td>
+<td>Response model for user.</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Signature</th>
+<th>Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>activate_user</code></td>
+<td><code>async activate_user(user_id: UUID, current_user: User=Depends(get_user_dependency))</code></td>
+<td>Activate user account.</td>
+</tr>
+<tr>
+<td><code>add_user_role</code></td>
+<td><code>async add_user_role(user_id: UUID, role: UserRole, current_user: User=Depends(get_user_dependency))</code></td>
+<td>Add role to user.</td>
+</tr>
+<tr>
+<td><code>change_password</code></td>
+<td><code>async change_password(user_id: UUID, request: ChangePasswordRequest, current_user: User=Depends(get_user_dependency))</code></td>
+<td>Change user password.</td>
+</tr>
+<tr>
+<td><code>create_user</code></td>
+<td><code>async create_user(request: CreateUserRequest, current_user: Optional[User]=Depends(get_optional_current_user))</code></td>
+<td>Create a new user.</td>
+</tr>
+<tr>
+<td><code>deactivate_user</code></td>
+<td><code>async deactivate_user(user_id: UUID, current_user: User=Depends(get_user_dependency))</code></td>
+<td>Deactivate user account.</td>
+</tr>
+<tr>
+<td><code>get_current_user</code></td>
+<td><code>async get_current_user(current_user: User=Depends(get_user_dependency))</code></td>
+<td>Get current user profile.</td>
+</tr>
+<tr>
+<td><code>get_user</code></td>
+<td><code>async get_user(user_id: UUID=Path(..., description='User ID'), current_user: User=Depends(get_user_dependency))</code></td>
+<td>Get user by ID.</td>
+</tr>
+<tr>
+<td><code>list_users</code></td>
+<td><code>async list_users(role: Optional[UserRole]=Query(None, description='Filter by role'), active_only: bool=Query(True, description='Show only active users'), current_user: User=Depends(get_user_dependency))</code></td>
+<td>List users with optional filtering.</td>
+</tr>
+<tr>
+<td><code>login</code></td>
+<td><code>async login(request: LoginRequest)</code></td>
+<td>Authenticate user and return tokens.</td>
+</tr>
+<tr>
+<td><code>refresh_token</code></td>
+<td><code>async refresh_token(request: RefreshTokenRequest)</code></td>
+<td>Refresh access token using refresh token.</td>
+</tr>
+<tr>
+<td><code>remove_user_role</code></td>
+<td><code>async remove_user_role(user_id: UUID, role: UserRole, current_user: User=Depends(get_user_dependency))</code></td>
+<td>Remove role from user.</td>
+</tr>
+<tr>
+<td><code>update_user</code></td>
+<td><code>async update_user(user_id: UUID, request: UpdateUserRequest, current_user: User=Depends(get_user_dependency))</code></td>
+<td>Update user profile.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="curriculumsearch__init__"><code>curriculum.search.__init__</code></h2>
+<p>Source: <code>src/curriculum/search/__init__.py</code></p>
+<p>Search and visualization services.</p>
+<h2 id="curriculumsearchsearch"><code>curriculum.search.search</code></h2>
+<p>Source: <code>src/curriculum/search/search.py</code></p>
+<p>Search service using Elasticsearch.</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Summary</th>
+<th>Public methods</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SearchService</code></td>
+<td>Service for searching content using Elasticsearch.</td>
+<td><code>connect</code>, <code>delete_from_index</code>, <code>disconnect</code>, <code>get_index_stats</code>, <code>get_similar_content</code>, <code>index_content</code>, <code>is_connected</code>, <code>search</code>, <code>suggest</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="curriculumsearchvisualization"><code>curriculum.search.visualization</code></h2>
+<p>Source: <code>src/curriculum/search/visualization.py</code></p>
+<p>Visualization and interactive content service.</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Summary</th>
+<th>Public methods</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>VisualizationService</code></td>
+<td>Service for creating and managing interactive visualizations.</td>
+<td><code>create_concept_relationship_diagram</code>, <code>create_knowledge_map</code>, <code>create_progress_chart</code>, <code>create_quiz_results_chart</code>, <code>create_study_time_heatmap</code>, <code>create_visualization</code>, <code>export_visualization</code>, <code>get_content_visualizations</code>, <code>get_visualization</code>, <code>get_visualization_types</code>, <code>validate_visualization_data</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="curriculumsearchwebsite"><code>curriculum.search.website</code></h2>
+<p>Source: <code>src/curriculum/search/website.py</code></p>
+<p>Website and portal service for course delivery.</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Summary</th>
+<th>Public methods</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>WebsiteService</code></td>
+<td>Service for managing course websites and portals.</td>
+<td><code>create_announcement</code>, <code>create_course_website</code>, <code>create_page</code>, <code>customize_theme</code>, <code>generate_course_calendar</code>, <code>generate_instructor_dashboard</code>, <code>generate_seo_metadata</code>, <code>generate_student_dashboard</code>, <code>get_accessibility_features</code>, <code>get_available_themes</code>, <code>get_course_announcements</code>, <code>get_course_website</code>, <code>get_site_pages</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="curriculumteachers__init__"><code>curriculum.teachers.__init__</code></h2>
+<p>Source: <code>src/curriculum/teachers/__init__.py</code></p>
+<p>Teachers module for instructor-specific functionality.</p>
+<h2 id="curriculumteacherscourse_management"><code>curriculum.teachers.course_management</code></h2>
+<p>Source: <code>src/curriculum/teachers/course_management.py</code></p>
+<p>Course management service for teachers.</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Summary</th>
+<th>Public methods</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CourseManagementService</code></td>
+<td>Service for course management by teachers.</td>
+<td><code>add_course_content</code>, <code>archive_course</code>, <code>create_course_assessment</code>, <code>create_course_structure</code>, <code>create_course_syllabus</code>, <code>create_learning_module</code>, <code>duplicate_course</code>, <code>generate_course_report</code>, <code>get_course_analytics_dashboard</code>, <code>get_course_assessments</code>, <code>get_course_content</code>, <code>get_course_statistics</code>, <code>publish_course_content</code>, <code>set_course_schedule</code>, <code>unpublish_course_content</code>, <code>update_course_settings</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="curriculumteachersstudent_management"><code>curriculum.teachers.student_management</code></h2>
+<p>Source: <code>src/curriculum/teachers/student_management.py</code></p>
+<p>Student management service for teachers.</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Summary</th>
+<th>Public methods</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>StudentManagementService</code></td>
+<td>Service for managing students from a teacher's perspective.</td>
+<td><code>add_student_note</code>, <code>assign_student_mentor</code>, <code>create_intervention_plan</code>, <code>create_student_group</code>, <code>enroll_student</code>, <code>flag_student_for_attention</code>, <code>generate_student_report</code>, <code>get_class_analytics</code>, <code>get_course_roster</code>, <code>get_student_grades</code>, <code>get_student_notes</code>, <code>get_students_needing_help</code>, <code>send_bulk_message</code>, <code>track_student_engagement</code>, <code>unenroll_student</code>, <code>update_student_grade</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="curriculumteachersteacher"><code>curriculum.teachers.teacher</code></h2>
+<p>Source: <code>src/curriculum/teachers/teacher.py</code></p>
+<p>Teacher service for instructor functionality.</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Summary</th>
+<th>Public methods</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TeacherService</code></td>
+<td>Service for teacher/instructor-specific functionality.</td>
+<td><code>create_assignment_rubric</code>, <code>create_course_announcement</code>, <code>create_course_calendar</code>, <code>export_course_data</code>, <code>generate_grade_report</code>, <code>get_course_analytics</code>, <code>get_course_students</code>, <code>get_pending_submissions</code>, <code>get_student_analytics</code>, <code>get_student_progress</code>, <code>get_teacher_courses</code>, <code>get_teacher_dashboard</code>, <code>moderate_discussion_post</code>, <code>schedule_office_hours</code>, <code>send_message_to_student</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="curriculumtools__init__"><code>curriculum.tools.__init__</code></h2>
+<p>Source: <code>src/curriculum/tools/__init__.py</code></p>
+<p>Utility functions and helpers.</p>
+<h2 id="curriculumtoolsfile_handling"><code>curriculum.tools.file_handling</code></h2>
+<p>Source: <code>src/curriculum/tools/file_handling.py</code></p>
+<p>File handling utilities.</p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Signature</th>
+<th>Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ensure_directory_exists</code></td>
+<td><code>ensure_directory_exists(directory: str)</code></td>
+<td>Ensure directory exists, create if it doesn't.</td>
+</tr>
+<tr>
+<td><code>get_file_extension</code></td>
+<td><code>get_file_extension(filename: str)</code></td>
+<td>Get file extension from filename.</td>
+</tr>
+<tr>
+<td><code>get_file_size</code></td>
+<td><code>get_file_size(file_path: str)</code></td>
+<td>Get file size in bytes.</td>
+</tr>
+<tr>
+<td><code>get_safe_filename</code></td>
+<td><code>get_safe_filename(filename: str, directory: str)</code></td>
+<td>Get a safe filename that doesn't conflict with existing files.</td>
+</tr>
+<tr>
+<td><code>is_file_too_large</code></td>
+<td><code>is_file_too_large(file_path: str, max_size_bytes: int)</code></td>
+<td>Check if file exceeds maximum size.</td>
+</tr>
+<tr>
+<td><code>read_file_chunks</code></td>
+<td><code>read_file_chunks(file_path: str, chunk_size: int=8192)</code></td>
+<td>Read file in chunks (generator).</td>
+</tr>
+<tr>
+<td><code>validate_file_type</code></td>
+<td><code>validate_file_type(filename: str, allowed_extensions: List[str])</code></td>
+<td>Validate if file type is allowed.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="curriculumtoolsformatters"><code>curriculum.tools.formatters</code></h2>
+<p>Source: <code>src/curriculum/tools/formatters.py</code></p>
+<p>Formatting utilities.</p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Signature</th>
+<th>Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>format_datetime</code></td>
+<td><code>format_datetime(dt: datetime, format_str: str='%Y-%m-%d %H:%M:%S')</code></td>
+<td>Format datetime to string.</td>
+</tr>
+<tr>
+<td><code>format_duration</code></td>
+<td><code>format_duration(seconds: int)</code></td>
+<td>Format duration in seconds to human-readable string.</td>
+</tr>
+<tr>
+<td><code>format_file_size</code></td>
+<td><code>format_file_size(size_bytes: int)</code></td>
+<td>Format file size in bytes to human-readable string.</td>
+</tr>
+<tr>
+<td><code>format_percentage</code></td>
+<td><code>format_percentage(value: float, decimal_places: int=1)</code></td>
+<td>Format decimal as percentage.</td>
+</tr>
+<tr>
+<td><code>slugify</code></td>
+<td><code>slugify(text: str)</code></td>
+<td>Convert text to URL-safe slug.</td>
+</tr>
+<tr>
+<td><code>truncate_text</code></td>
+<td><code>truncate_text(text: str, max_length: int=100, suffix: str='...')</code></td>
+<td>Truncate text to maximum length.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="curriculumtoolslogging_config"><code>curriculum.tools.logging_config</code></h2>
+<p>Source: <code>src/curriculum/tools/logging_config.py</code></p>
+<p>Centralized logging configuration for Curriculum Repository System.</p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Signature</th>
+<th>Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>configure_third_party_logging</code></td>
+<td><code>configure_third_party_logging()</code></td>
+<td>Configure logging levels for third-party libraries.</td>
+</tr>
+<tr>
+<td><code>create_json_formatter</code></td>
+<td><code>create_json_formatter()</code></td>
+<td>Create JSON formatter for structured logging.</td>
+</tr>
+<tr>
+<td><code>create_standard_formatter</code></td>
+<td><code>create_standard_formatter()</code></td>
+<td>Create standard text formatter for logs.</td>
+</tr>
+<tr>
+<td><code>get_logger</code></td>
+<td><code>get_logger(name: str)</code></td>
+<td>Get a logger instance for a specific module.</td>
+</tr>
+<tr>
+<td><code>setup_logging</code></td>
+<td><code>setup_logging(log_level: Optional[str]=None, log_file: Optional[str]=None, enable_file_logging: bool=True, enable_json_logging: bool=False)</code></td>
+<td>Configure centralized logging for the application.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="curriculumtoolssecurity"><code>curriculum.tools.security</code></h2>
+<p>Source: <code>src/curriculum/tools/security.py</code></p>
+<p>Security utilities.</p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Signature</th>
+<th>Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>generate_api_key</code></td>
+<td><code>generate_api_key()</code></td>
+<td>Generate an API key.</td>
+</tr>
+<tr>
+<td><code>generate_token</code></td>
+<td><code>generate_token(length: int=32)</code></td>
+<td>Generate a secure random token.</td>
+</tr>
+<tr>
+<td><code>generate_verification_code</code></td>
+<td><code>generate_verification_code(length: int=6)</code></td>
+<td>Generate a numeric verification code.</td>
+</tr>
+<tr>
+<td><code>hash_content</code></td>
+<td><code>hash_content(content: str, algorithm: str='sha256')</code></td>
+<td>Hash content using specified algorithm.</td>
+</tr>
+<tr>
+<td><code>mask_email</code></td>
+<td><code>mask_email(email: str)</code></td>
+<td>Mask email address for privacy.</td>
+</tr>
+<tr>
+<td><code>mask_sensitive_data</code></td>
+<td><code>mask_sensitive_data(data: str, show_chars: int=4)</code></td>
+<td>Mask sensitive data, showing only specified number of characters.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="curriculumtoolsvalidators"><code>curriculum.tools.validators</code></h2>
+<p>Source: <code>src/curriculum/tools/validators.py</code></p>
+<p>Validation utilities.</p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Signature</th>
+<th>Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sanitize_filename</code></td>
+<td><code>sanitize_filename(filename: str, max_length: int=255)</code></td>
+<td>Sanitize filename by removing invalid characters.</td>
+</tr>
+<tr>
+<td><code>validate_email</code></td>
+<td><code>validate_email(email: str)</code></td>
+<td>Validate email address format.</td>
+</tr>
+<tr>
+<td><code>validate_hex_color</code></td>
+<td><code>validate_hex_color(color: str)</code></td>
+<td>Validate hexadecimal color code.</td>
+</tr>
+<tr>
+<td><code>validate_slug</code></td>
+<td><code>validate_slug(slug: str)</code></td>
+<td>Validate URL-safe slug format.</td>
+</tr>
+<tr>
+<td><code>validate_url</code></td>
+<td><code>validate_url(url: str)</code></td>
+<td>Validate URL format.</td>
+</tr>
+<tr>
+<td><code>validate_version</code></td>
+<td><code>validate_version(version: str)</code></td>
+<td>Validate semantic version format (x.y.z).</td>
+</tr>
+</tbody>
+</table>
+<h2 id="curriculumusers__init__"><code>curriculum.users.__init__</code></h2>
+<p>Source: <code>src/curriculum/users/__init__.py</code></p>
+<p>User management and authentication services.</p>
+<h2 id="curriculumusersuser"><code>curriculum.users.user</code></h2>
+<p>Source: <code>src/curriculum/users/user.py</code></p>
+<p>User management and authentication services.</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Summary</th>
+<th>Public methods</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AuthenticationService</code></td>
+<td>Service for authentication and authorization.</td>
+<td><code>authenticate_user</code>, <code>create_access_token</code>, <code>create_refresh_token</code>, <code>has_permission</code>, <code>has_role</code>, <code>verify_refresh_token</code>, <code>verify_token</code></td>
+</tr>
+<tr>
+<td><code>UserService</code></td>
+<td>Service for managing users.</td>
+<td><code>activate_user</code>, <code>add_role</code>, <code>change_password</code>, <code>create_user</code>, <code>create_user_legacy</code>, <code>deactivate_user</code>, <code>get_user</code>, <code>get_user_by_email</code>, <code>get_user_by_username</code>, <code>has_permission</code>, <code>has_role</code>, <code>list_users</code>, <code>record_login</code>, <code>remove_role</code>, <code>update_user</code>, <code>validate_password_strength</code>, <code>verify_password</code></td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+    
+  </body>
+</html>

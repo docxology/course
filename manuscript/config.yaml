@@ -1,0 +1,32 @@
+paper:
+  title: "Course, a typed curriculum repository"
+  subtitle: "Software design and reproducible local verification"
+  version: "2026.12.29"
+authors:
+  - name: Daniel Ari Friedman
+    orcid: "0000-0001-6232-9096"
+publication:
+  release_status: unreleased
+  github_repository: docxology/course
+  repository_url: https://github.com/docxology/course
+manuscript_dir: docs/manuscript
+metadata:
+  license: MIT
+  language: en
+render:
+  formats:
+    pdf: true
+    html: true
+    slides: false
+    docx: false
+    epub: false
+
+files:
+  - 00_abstract.md
+  - 01_introduction.md
+  - 02_design.md
+  - 03_methods.md
+  - 04_results.md
+  - 05_discussion.md
+  - 06_conclusion.md
+  - 99_references.md
