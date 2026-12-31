@@ -85,19 +85,7 @@ clean:
 # Documentation
 docs:
 	# Generate documentation with LLM analysis
-	PYTHONPATH=src python -c "
-	from curriculum.documentation import DocumentationGeneratorService
-	import tempfile
-	import json
-
-	with tempfile.TemporaryDirectory() as tmp_dir:
-		doc_service = DocumentationGeneratorService(output_dir=tmp_dir)
-		result = doc_service.generate_documentation(
-			package_path='src/curriculum',
-			use_llm=False
-		)
-		print(f'Documentation generated: {result}')
-	"
+	PYTHONPATH=src python -c "import tempfile; from curriculum.documentation import DocumentationGeneratorService; tmp_dir = tempfile.TemporaryDirectory(); doc_service = DocumentationGeneratorService(output_dir=tmp_dir.name); result = doc_service.generate_documentation(package_path='src/curriculum', use_llm=False); print(f'Documentation generated: {result}'); tmp_dir.cleanup()"
 
 	# Build MkDocs documentation
 	mkdocs build --clean
