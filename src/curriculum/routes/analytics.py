@@ -230,16 +230,7 @@ async def get_dashboard_overview(current_user: User = Depends(get_current_user))
             detail="Not enough permissions",
         )
 
-    # In a real implementation, this would aggregate data from database
-    return {
-        "total_users": 0,
-        "total_content": 0,
-        "total_views": 0,
-        "total_assessments": 0,
-        "average_completion_rate": 0.0,
-        "top_content": [],
-        "recent_activity": [],
-    }
+    return analytics_service.generate_dashboard_overview()
 
 
 @router.get("/reports/export")

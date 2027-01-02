@@ -19,6 +19,34 @@ def authenticated_user(sample_user):
     app.dependency_overrides.update(previous)
 
 
+@pytest.fixture
+def isolated_analytics_service():
+    """Give route tests a clean analytics service and restore it afterwards."""
+    from curriculum.routes.analytics import analytics_service
+
+    def clear() -> None:
+        analytics_service._events.clear()
+        analytics_service._content_analytics.clear()
+        analytics_service._user_analytics.clear()
+        analytics_service._sessions.clear()
+
+    clear()
+    yield analytics_service
+    clear()
+
+
+@pytest.fixture
+def analytics_viewer():
+    """Create an instructor with analytics viewing permission."""
+    return User(
+        email="analytics.viewer@example.com",
+        username="analyticsviewer",
+        full_name="Analytics Viewer",
+        hashed_password="hashed_password",
+        roles=[UserRole.INSTRUCTOR],
+    )
+
+
 @pytest.mark.integration
 class TestMainRoutes:
     """Tests for main routes."""
@@ -240,6 +268,125 @@ class TestAnalyticsRoutes:
         response = client.get("/api/v1/analytics/dashboard/overview")
 
         assert response.status_code == 403
+
+    def test_dashboard_overview_reports_recorded_activity(
+        self, isolated_analytics_service, analytics_viewer
+    ):
+        """Test authorized dashboard overview reflects recorded analytics activity."""
+        client = TestClient(app)
+        previous = dict(app.dependency_overrides)
+        app.dependency_overrides[get_current_user] = lambda: analytics_viewer
+        try:
+            content_id = uuid4()
+            assessment_id = uuid4()
+            response = client.post(
+                f"/api/v1/analytics/events/content-view?content_id={content_id}&duration=45"
+            )
+            assert response.status_code == 200
+            response = client.post(
+                "/api/v1/analytics/events",
+                json={
+                    "verb": "completed",
+                    "event_type": "assessment_submit",
+                    "object_id": str(assessment_id),
+                    "object_type": "assessment",
+                    "success": True,
+                    "score": 90.0,
+                    "duration": 60,
+                },
+            )
+            assert response.status_code == 200
+
+            response = client.get("/api/v1/analytics/dashboard/overview")
+
+            assert response.status_code == 200
+            data = response.json()
+            assert data["total_users"] == 1
+            assert data["total_content"] == 1
+            assert data["total_views"] == 1
+            assert data["total_assessments"] == 1
+            assert data["average_completion_rate"] is None
+            assert data["top_content"] == [
+                {
+                    "content_id": str(content_id),
+                    "total_views": 1,
+                    "unique_viewers": 1,
+                }
+            ]
+            assert len(data["recent_activity"]) == 2
+            assert {item["object_id"] for item in data["recent_activity"]} == {
+                str(content_id),
+                str(assessment_id),
+            }
+        finally:
+            app.dependency_overrides.clear()
+            app.dependency_overrides.update(previous)
+
+    def test_generic_and_dedicated_content_view_endpoints_match(
+        self, isolated_analytics_service, analytics_viewer
+    ):
+        """Equivalent views from either endpoint update totals and unique viewers."""
+        client = TestClient(app)
+        second_viewer = User(
+            email="analytics.viewer2@example.com",
+            username="analyticsviewer2",
+            full_name="Second Analytics Viewer",
+            hashed_password="hashed_password",
+            roles=[UserRole.INSTRUCTOR],
+        )
+        current_user = {"user": analytics_viewer}
+        previous = dict(app.dependency_overrides)
+        app.dependency_overrides[get_current_user] = lambda: current_user["user"]
+        try:
+            generic_content_id = uuid4()
+            for viewer, duration in ((analytics_viewer, 120), (second_viewer, 60)):
+                current_user["user"] = viewer
+                response = client.post(
+                    "/api/v1/analytics/events",
+                    json={
+                        "verb": "viewed",
+                        "event_type": "content_view",
+                        "object_id": str(generic_content_id),
+                        "object_type": "content",
+                        "duration": duration,
+                    },
+                )
+                assert response.status_code == 200
+
+            dedicated_content_id = uuid4()
+            for viewer, duration in ((analytics_viewer, 120), (second_viewer, 60)):
+                current_user["user"] = viewer
+                response = client.post(
+                    "/api/v1/analytics/events/content-view"
+                    f"?content_id={dedicated_content_id}&duration={duration}"
+                )
+                assert response.status_code == 200
+
+            current_user["user"] = analytics_viewer
+            generic_report = client.get(f"/api/v1/analytics/content/{generic_content_id}/report")
+            dedicated_report = client.get(
+                f"/api/v1/analytics/content/{dedicated_content_id}/report"
+            )
+
+            assert generic_report.status_code == 200
+            assert dedicated_report.status_code == 200
+            generic_data = generic_report.json()
+            dedicated_data = dedicated_report.json()
+            assert generic_data["total_views"] == 2
+            assert generic_data["unique_viewers"] == 2
+            assert dedicated_data["total_views"] == 2
+            assert dedicated_data["unique_viewers"] == 2
+            assert generic_data["total_views"] == dedicated_data["total_views"]
+            assert generic_data["unique_viewers"] == dedicated_data["unique_viewers"]
+            assert generic_data["total_events"] == dedicated_data["total_events"]
+            assert (
+                generic_data["average_view_duration"]
+                == dedicated_data["average_view_duration"]
+                == 90
+            )
+        finally:
+            app.dependency_overrides.clear()
+            app.dependency_overrides.update(previous)
 
     def test_export_analytics_report_unauthorized(self, authenticated_user):
         """Test exporting analytics report without permissions."""

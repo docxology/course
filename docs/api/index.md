@@ -490,7 +490,7 @@ Analytics and tracking service.
 
 | Class | Summary | Public methods |
 | --- | --- | --- |
-| `AnalyticsService` | Service for learning analytics and tracking. | `analyze_learning_patterns`, `end_session`, `generate_content_report`, `generate_user_report`, `get_content_analytics`, `get_events_by_content`, `get_events_by_user`, `get_user_analytics`, `get_user_events`, `send_to_external_analytics`, `start_session`, `track_assessment_completion`, `track_content_view`, `track_event`, `track_user_activity` |
+| `AnalyticsService` | Service for learning analytics and tracking. | `analyze_learning_patterns`, `end_session`, `generate_content_report`, `generate_dashboard_overview`, `generate_user_report`, `get_content_analytics`, `get_events_by_content`, `get_events_by_user`, `get_user_analytics`, `get_user_events`, `send_to_external_analytics`, `start_session`, `track_assessment_completion`, `track_content_view`, `track_event`, `track_user_activity` |
 
 ## `curriculum.learning.assessment`
 

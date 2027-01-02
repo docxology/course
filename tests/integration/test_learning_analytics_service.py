@@ -38,6 +38,43 @@ class TestAnalyticsService:
         assert event.duration == 120
         assert event.device_type == DeviceType.DESKTOP
 
+    def test_generic_content_view_event_updates_content_aggregate(
+        self, analytics_service, sample_user, sample_content
+    ):
+        """Generic content-view events update view totals and unique viewers."""
+        analytics_service.track_event(
+            user_id=sample_user.id,
+            verb=ActivityVerb.VIEWED,
+            event_type=EventType.CONTENT_VIEW,
+            object_id=sample_content.id,
+            object_type="content",
+            duration=90,
+        )
+
+        report = analytics_service.generate_content_report(sample_content.id)
+
+        assert report["total_views"] == 1
+        assert report["unique_viewers"] == 1
+        assert report["average_view_duration"] == 90
+
+    def test_track_content_view_updates_aggregate_exactly_once(
+        self, analytics_service, sample_user, sample_content
+    ):
+        """Dedicated content-view tracking does not double-count aggregate views."""
+        analytics_service.track_content_view(
+            user_id=sample_user.id,
+            content_id=sample_content.id,
+            duration=120,
+        )
+
+        analytics = analytics_service.get_content_analytics(sample_content.id)
+        report = analytics_service.generate_content_report(sample_content.id)
+
+        assert analytics is not None
+        assert analytics.total_views == 1
+        assert report["total_views"] == 1
+        assert report["unique_viewers"] == 1
+
     def test_track_assessment_completion(self, analytics_service, sample_user, sample_assessment):
         """Test tracking assessment completion."""
         event = analytics_service.track_assessment_completion(
